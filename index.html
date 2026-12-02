@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ковчег Свободы — План переезда 2026</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #0e1318);
+      --sec: var(--tg-theme-secondary-bg-color, #171f27);
+      --card: rgba(255, 255, 255, 0.04);
+      --text: var(--tg-theme-text-color, #f1f5f9);
+      --hint: var(--tg-theme-hint-color, #94a3b8);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.12);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.12);
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      padding: 14px 14px 118px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .sync-pill {
+      font-size: 11px;
+      color: var(--hint);
+    }
+
+    h1 {
+      font-size: 21px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 13.5px;
+      color: var(--hint);
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hint);
+      margin-bottom: 9px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+
+    .pill {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--hint);
+      margin-top: 2px;
+    }
+
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .toggle-row:last-child { margin-bottom: 0; }
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--accent); shrink: 0; }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 6px;
+      z-index: 20;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      color: var(--hint);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Budget */
+    .total-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .total-num {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      margin-bottom: 7px;
+    }
+
+    .row span:last-child { font-weight: 600; white-space: nowrap; }
+
+    .tip-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 12.5px;
+    }
+
+    /* Progress & Roadmap */
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--hint);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .stage-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-title:first-child { margin-top: 0; }
+
+    .stage-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .road-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .road-item.done { opacity: 0.62; }
+    .road-item.done .road-name { text-decoration: line-through; }
+
+    .road-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+    }
+
+    .road-check {
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .road-content { flex: 1; cursor: pointer; }
+    .road-name { font-size: 13.5px; font-weight: 700; display: block; margin-bottom: 2px; }
+    .road-short { font-size: 12px; color: var(--hint); display: block; }
+
+    .road-why-btn {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: 0;
+      padding: 4px 0 0;
+      cursor: pointer;
+    }
+
+    .road-why {
+      display: none;
+      padding: 9px 11px 11px 39px;
+      font-size: 12.5px;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .road-item.expanded .road-why { display: block; }
+
+    .group-note {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Traps */
+    .trap-card {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .trap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .trap-loss {
+      font-size: 11.5px;
+      color: #fca5a5;
+      white-space: nowrap;
+    }
+
+    .trap-body { font-size: 12.5px; opacity: 0.92; }
+
+    .honest-quote {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: var(--hint);
+      margin-top: 8px;
+    }
+
+    /* Sticky Bottom */
+    .sticky {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px 14px;
+      z-index: 50;
+    }
+
+    .sticky-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cta {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .cta small { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.85; margin-top: 1px; }
+    .cta-main { background: var(--accent); color: #111827; }
+    .cta-alt { background: var(--sec); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="badge">⛵ Ковчег Свободы · Билет в один конец</span>
+    <span class="sync-pill" id="syncStatus"></span>
+  </div>
+
+  <h1 id="helloTitle">Личный план и смета переезда 2026</h1>
+  <p class="sub">Собрано из реального опыта жизни и переезда с 50 000 ₽ в кармане. Выбери маршрут — получишь пошаговую дорожную карту «делай раз, два, три».</p>
+
+  <!-- Настройка маршрута -->
+  <div class="card">
+    <div class="section-label">1. Страна и город</div>
+    <div class="grid-3" id="countryGrid">
+      <button type="button" class="pill active" data-country="india">🇮🇳 Индия<small>Гоа / Горы</small></button>
+      <button type="button" class="pill" data-country="vietnam">🇻🇳 Вьетнам<small>Далат / Море</small></button>
+      <button type="button" class="pill" data-country="nepal">🇳🇵 Непал<small>Горы / Визаран</small></button>
+    </div>
+
+    <div id="cityGrid"></div>
+
+    <div class="section-label" style="margin-top:4px;">2. Твои вводные</div>
+    <div class="grid-2" id="budgetGrid">
+      <button type="button" class="pill active" data-budget="tight">💰 До 60 000 ₽<small>Удалёнка ещё из РФ</small></button>
+      <button type="button" class="pill" data-budget="comfort">🧳 От 60 000 ₽<small>Выдохнуть на месте</small></button>
+    </div>
+
+    <label class="toggle-row">
+      <span>✈️ Еду вдвоём (пара / друг)</span>
+      <input type="checkbox" id="optPair" />
+    </label>
+    <label class="toggle-row">
+      <span>📕 Загранпаспорта пока нет / делаю</span>
+      <input type="checkbox" id="optNoPass" />
+    </label>
+    <label class="toggle-row">
+      <span>🏍 Водительские права кат. А уже есть</span>
+      <input type="checkbox" id="optLicense" />
+    </label>
+  </div>
+
+  <!-- Навигация по разделам -->
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="roadmap">🗺 План: 1–2–3</button>
+    <button type="button" class="tab-btn" data-tab="budget">📊 Смета</button>
+    <button type="button" class="tab-btn" data-tab="traps">⛔ Ошибки</button>
+  </div>
+
+  <!-- Вкладка 1: Дорожная карта целиком -->
+  <div class="tab-panel active" id="tab-roadmap">
+    <div class="card">
+      <div class="progress-head">
+        <span>Прогресс подготовки (отмечай галочками)</span>
+        <strong id="progressText">0 из 0</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="roadmapBox"></div>
+    </div>
+  </div>
+
+  <!-- Вкладка 2: Калькулятор сметы -->
+  <div class="tab-panel" id="tab-budget">
+    <div class="card">
+      <div class="section-label">Ориентир бюджета (билет + виза + 1-й месяц)</div>
+      <div class="total-head">
+        <div>
+          <div class="sub" id="summaryLabel" style="margin:0;">Индия · Гоа · 1 чел.</div>
+          <div class="total-num" id="totalSum">~39 500 – 63 500 ₽</div>
+        </div>
+        <div class="sync-pill" style="text-align:right;">Без туристических наценок</div>
+      </div>
+      <div id="rowsBox"></div>
+      <div class="tip-box" id="tipBox"></div>
+    </div>
+  </div>
+
+  <!-- Вкладка 3: Красные ошибки -->
+  <div class="tab-panel" id="tab-traps">
+    <div class="card">
+      <div class="section-label">Цена ошибки (где новички теряют 15–40к ₽)</div>
+      <div id="trapsBox"></div>
+      <div class="honest-quote">
+        Я выкладываю здесь весь маршрут целиком — ты можешь пройти его сам. Но правила, банки и визовые формы постоянно меняются, и одна ошибка на старте стоит дороже доступа в закрытую группу за <b>1 500 ₽</b>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Липкие кнопки -->
+  <div class="sticky">
+    <div class="sticky-inner">
+      <button type="button" class="cta cta-main" onclick="chooseAction('Закрытая группа — 1 500 ₽', 'plan_base')">
+        🔐 Группа — 1 500 ₽
+        <small>Гайды, контакты и чат</small>
+      </button>
+      <button type="button" class="cta cta-alt" onclick="chooseAction('Личное ведение — 5 000 ₽', 'plan_mentor')">
+        🤝 Ведение — 5 000 ₽
+        <small>Разбор + помощь до прилёта</small>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsUXBSHQY9mI65l6hHK92ODLSsPzSGceVr6y1Php7qC9qMfsxNwSvkMsahttiieIf4/exec';
+
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const params = new URLSearchParams(window.location.search);
+    const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
+    const userInfo = {
+      id: tgUser.id || params.get('tg_id') || '',
+      username: tgUser.username || params.get('username') || '',
+      name: [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || params.get('name') || ''
+    };
+
+    if (userInfo.name) {
+      document.getElementById('helloTitle').textContent = `${userInfo.name}, твой план переезда`;
+    }
+
+    const DATA = {
+      india: {
+        name: 'Индия',
+        cities: {
+          goa: {
+            name: 'Гоа',
+            note: 'Море, тёплое комьюнити, просто снять комнату/гест и байк.',
+            flight: [18000, 28000], visa: [2500, 3500], house: [9000, 15000], food: [6000, 10000], extra: [4000, 7000],
+            arrivalSteps: [
+              { id: 'ar_sim', t: 'Купить местную сим-карту и настроить Cheq UPI', s: 'В аэропорту (например, Airtel). eSIM страхует первые часы до покупки местной.', why: 'В Индии почти везде расплачиваются по QR-коду (UPI). С Cheq UPI можно платить без индийского счёта, а старые/рваные доллары наличкой там часто не принимают.' },
+              { id: 'ar_goa', t: 'Заселиться методом «на сутки → торг на месяц»', s: 'Не бронировать сразу на месяц онлайн по туристической цене.', why: 'Через Booking для иностранцев цена часто выше. Надёжнее заехать на 1–2 дня, пройтись по району и договориться напрямую с хозяином — экономия до 40–50%.' }
+            ]
+          },
+          manali: {
+            name: 'Манали (горы)',
+            note: 'Гималаи, тишина, низкие цены, удобно под спокойную удалёнку.',
+            flight: [16000, 26000], visa: [2500, 3500], house: [7000, 12000], food: [5500, 9000], extra: [4500, 7500],
+            arrivalSteps: [
+              { id: 'ar_del_bus', t: 'Из аэропорта Дели ехать только на официальном такси / метро до точки выезда в горы', s: 'Не слушать уличных «помогаек» у выхода из терминала и на ISBT.', why: 'У аэропортов и автовокзалов Дели работает классический развод: «ваш автобус отменили, поехали в офис переоформим». Так теряют по 10–20к ₽ в первый же день.' },
+              { id: 'ar_manali', t: 'Проверить стабильность интернета и обогрев в гесте до оплаты месяца', s: 'Вечерами в горах прохладно, тёплая одежда пригодится сразу.', why: 'Сначала снимаешь на сутки, тестируешь Wi-Fi для работы и потом торгуешься на месяц.' }
+            ]
+          },
+          delhi: {
+            name: 'Дели / Мумбаи',
+            note: 'Обычно пересадка на 1–2 дня перед вылетом на Гоа или в горы.',
+            flight: [16000, 25000], visa: [2500, 3500], house: [8000, 14000], food: [6000, 10000], extra: [4000, 7000],
+            arrivalSteps: [
+              { id: 'ar_taxi', t: 'Вызывать Uber/Ola или брать стойку Prepaid Taxi внутри аэропорта', s: 'С сразу работающей eSIM не придётся торговаться с таксистами вслепую.', why: 'В мегаполисах Индии новичок без интернета и понимания цен переплачивает в 3–5 раз прямо на выходе из аэропорта.' },
+              { id: 'ar_limit', t: 'Помнить про 180-дневный лимит пребывания и визаран в Непал', s: 'Заранее считать дни непрерывного нахождения в стране по e-Visa.', why: 'Нарушение лимита даже по годовой визе грозит крупным штрафом и запретом на въезд.' }
+            ]
+          }
+        },
+        traps: [
+          ['Развод на вокзалах/у аэропорта Дели (ISBT)', '-10 000 – 20 000 ₽', 'Уличные «помогайки» говорят, что поезд/автобус отменили, и увозят в фейковые турагентства. Не разговаривать и ехать только по приложению.'],
+          ['Нарушение 180-дневного лимита e-Visa', 'Штраф и депортация', 'Даже при годовой визе важно контролировать непрерывный срок пребывания и заранее планировать визаран в Непал.'],
+          ['Старые или надорванные купюры USD', 'Отказ в обмене', 'В Азии и особенно в Индии придирчивы к состоянию наличных — бери новые синие $100 и держи основной резерв в USDT/карте.']
+        ]
+      },
+      vietnam: {
+        name: 'Вьетнам',
+        cities: {
+          dalat: {
+            name: 'Далат (горы)',
+            note: 'Комфортный климат («вечная весна»), низкие цены, мало суеты.',
+            flight: [22000, 35000], visa: [2500, 3000], house: [9000, 15000], food: [6500, 10000], extra: [4500, 7500],
+            arrivalSteps: [
+              { id: 'ar_vn_fx', t: 'В аэропорту Хошимина менять максимум $10–20 на такси и дорогу', s: 'Основной обмен — в городе (в ювелирных лавках).', why: 'Курс в аэропорту бывает 15 500 вместо ~25 000 донгов — теряешь треть суммы на ровном месте в первый час.' },
+              { id: 'ar_dalat', t: 'Ночной слипбас из Хошимина → заселение «на сутки → месяц»', s: 'Обязательно заранее уточнить цену за электричество (кВт·ч).', why: 'Во Вьетнаме свет считают отдельно по тарифу хозяина: без проверки перед заселением можно неожиданно получить +5 000 ₽ к аренде.' }
+            ]
+          },
+          muine: {
+            name: 'Муйне (море)',
+            note: 'Пляж, спокойный ритм, бюджетные гесты и комнаты.',
+            flight: [22000, 35000], visa: [2500, 3000], house: [9500, 16000], food: [7000, 11000], extra: [4500, 7500],
+            arrivalSteps: [
+              { id: 'ar_muine_bus', t: 'Grab из аэропорта Хошимина до слипбаса в Муйне', s: 'Симку брать постоянную, не 30-дневную туристическую под важные сервисы.', why: 'Если привязать крипту или сервисы к 30-дневной симке из аэропорта, через месяц номер сгорит вместе с доступом.' },
+              { id: 'ar_muine_rent', t: 'Заехать на 1 сутки (~250к донгов) и торговаться на месте', s: 'Посмотреть 2–3 соседних варианта перед оплатой месяца.', why: 'Метод «покажу ещё район» позволяет сбить цену аренды чуть ли не вдвое относительно цены за первые сутки.' }
+            ]
+          },
+          nhatrang: {
+            name: 'Нячанг / Дананг',
+            note: 'Крупные города у моря, больше инфраструктуры и кафе.',
+            flight: [23000, 36000], visa: [2500, 3000], house: [12000, 19000], food: [7500, 12000], extra: [4500, 7500],
+            arrivalSteps: [
+              { id: 'ar_evisa_vn', t: 'Оформить e-Visa на 90 дней заранее до вылета', s: 'Оплачивается зарубежной/криптокартой на официальном портале.', why: 'Без визы ставят короткий штамп, с e-Visa сразу получаешь спокойные 3 месяца легальной жизни.' },
+              { id: 'ar_ac', t: 'Зафиксировать тариф за кондиционер и депозит при заезде', s: 'Искать через FB-группы и прогулку по району, не только агрегаторы.', why: 'Электричество по завышенному тарифу — самый частый скрытый платёж при аренде у моря.' }
+            ]
+          }
+        },
+        traps: [
+          ['Обмен денег сразу в аэропорту Хошимина', 'Курс 15 500 вместо ~25 000', 'Меняй ровно 10–20$ на такси/воду. Остальное — в городе (ювелирные лавки).'],
+          ['Скрытый счёт за электричество (кондиционер)', '+5 000 ₽ к аренде', 'Всегда спрашивай цену кВт·ч до оплаты месяца и фоткай счётчик при заезде.'],
+          ['Временная туристическая симка под важные сервисы', 'Потеря аккаунтов', 'Туристическая симка сгорает через 30 дней — не привязывай к ней биржи и банки.']
+        ]
+      },
+      nepal: {
+        name: 'Непал',
+        cities: {
+          kathmandu: {
+            name: 'Катманду',
+            note: 'Точка прилёта, виза по прилёте за наличные USD, визаран.',
+            flight: [22000, 34000], visa: [3000, 5500], house: [8000, 13000], food: [6000, 9500], extra: [4000, 7000],
+            arrivalSteps: [
+              { id: 'ar_np_visa', t: 'Оплатить визу по прилёте наличными долларами ($30–$50)', s: '$30 за 15 дней / $50 за 30 дней — иметь ровные наличные USD с собой.', why: 'В аэропорту Катманду оплату берут наличными; банкоматы на границе часто сбоят или берут комиссию.' },
+              { id: 'ar_np_crypto', t: 'НЕ делать P2P-обмен крипты на местные непальские счета', s: 'Для жизни в Непале безопаснее наличные USD или снятие с зарубежной карты.', why: 'В Непале жёсткие законы против оборота криптовалюты — локальный P2P может привести к блокировкам и проблемам.' }
+            ]
+          },
+          pokhara: {
+            name: 'Покхара',
+            note: 'Озеро, горы, спокойный ритм, дешевле и чище Катманду.',
+            flight: [22000, 34000], visa: [3000, 5500], house: [7500, 12000], food: [5500, 9000], extra: [4500, 7500],
+            arrivalSteps: [
+              { id: 'ar_pokhara_go', t: 'Автобус или короткий перелёт из Катманду + трансфер от геста', s: 'У выхода из аэропорта не садиться в первое такси без фиксированной цены.', why: 'Без договорённости или локального приложения цену для туриста называют в 2–3 раза выше реальной.' },
+              { id: 'ar_pokhara_gear', t: 'Иметь тёплую мембрану/флис и местную симку Ncell/NTC', s: 'Вечерами у гор ощутимо прохладнее, чем днём.', why: 'Комфортная одежда и локальная связь решают 80% быта в первые же дни.' }
+            ]
+          }
+        },
+        traps: [
+          ['Локальный P2P-обмен крипты на счета в Непале', 'Юридические риски', 'Операции с криптовалютой в Непале строго запрещены местным законом — бери запас наличных USD.'],
+          ['Такси у аэропорта без фиксированной цены', 'Переплата x2–x3', 'Заказывай трансфер через гест или заранее уточняй цену до посадки.']
+        ]
+      }
+    };
+
+    const CORE_TRAPS = [
+      ['Автовыгрузка приложений на iPhone', 'Потеря Сбера навсегда', 'Если забыть выключить «Сгрузку неиспользуемых приложений», iPhone удалит Сбер в Азии. Без похода в отделение в РФ его не вернуть.'],
+      ['Дешёвая 2G-звонилка для РФ-симки дома', 'Нет SMS от банка', 'Современные симки часто не ловят в старых 2G-кнопках. Обязательно проверь получение SMS от Сбера/Т-Банка ДО отъезда и передачи телефона маме/родным.'],
+      ['Большой пауэрбанк 50 000 mAh в рюкзаке', 'Конфискуют в аэропорту', 'Реальный случай клиента в аэропорту Красноярска: по авианормам предел ~27 000 mAh (100 Wh), всё что больше — забирают на досмотре.']
+    ];
+
+    function loadChecked() {
+      try { return JSON.parse(localStorage.getItem('kovcheg_v2_checked') || '{}'); } catch (e) { return {}; }
+    }
+    function saveChecked(obj) {
+      try { localStorage.setItem('kovcheg_v2_checked', JSON.stringify(obj)); } catch (e) {}
+    }
+
+    const state = {
+      country: 'india',
+      city: 'goa',
+      budget: 'tight',
+      pair: false,
+      noPass: false,
+      license: false,
+      tab: 'roadmap',
+      checked: loadChecked(),
+      expanded: { rf_sim: true }
+    };
+
+    let rowNum = 0;
+    let saveTimer = null;
+
+    function fmt(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+
+    function buildCities() {
+      const c = DATA[state.country];
+      const keys = Object.keys(c.cities);
+      if (!c.cities[state.city]) state.city = keys[0];
+      const grid = document.getElementById('cityGrid');
+      grid.className = keys.length === 2 ? 'grid-2' : 'grid-3';
+      grid.innerHTML = keys.map(k => `
+        <button type="button" class="pill ${state.city === k ? 'active' : ''}" data-city="${k}">
+          ${c.cities[k].name}
+        </button>
+      `).join('');
+      grid.querySelectorAll('.pill').forEach(b => {
+        b.onclick = () => { state.city = b.dataset.city; render(true); };
+      });
+    }
+
+    function getEstimate() {
+      const cityObj = DATA[state.country].cities[state.city];
+      const fm = state.pair ? 2 : 1;
+      const hm = state.pair ? 1.15 : 1;
+      const fdm = state.pair ? 1.85 : 1;
+      const exm = state.pair ? 1.75 : 1;
+
+      const rF = cityObj.flight.map(v => Math.round(v * fm));
+      const rV = cityObj.visa.map(v => Math.round(v * fm));
+      const rH = cityObj.house.map(v => Math.round(v * hm));
+      const rFd = cityObj.food.map(v => Math.round(v * fdm));
+      const rE = cityObj.extra.map(v => Math.round(v * exm));
+
+      const min = rF[0] + rV[0] + rH[0] + rFd[0] + rE[0];
+      const max = rF[1] + rV[1] + rH[1] + rFd[1] + rE[1];
+      return {
+        text: `~${fmt(min).replace(' ₽', '')} – ${fmt(max)}`,
+        rows: [
+          ['✈️ Билеты туда', `${fmt(rF[0])} – ${fmt(rF[1])}`],
+          ['🛂 Виза', `${fmt(rV[0])} – ${fmt(rV[1])}`],
+          ['🏠 Жильё (1-й мес.)', `${fmt(rH[0])} – ${fmt(rH[1])}`],
+          ['🍛 Еда и вода (мес.)', `${fmt(rFd[0])} – ${fmt(rFd[1])}`],
+          ['🚕 Связь, дорога, быт', `${fmt(rE[0])} – ${fmt(rE[1])}`]
+        ]
+      };
+    }
+
+    function buildRoadmapStages() {
+      const c = DATA[state.country];
+      const cityObj = c.cities[state.city];
+
+      return [
+        {
+          badge: 'Точка 0 · За 3–4 недели',
+          title: 'Проверка выезда и паспорт',
+          items: [
+            {
+              id: 't0_checks',
+              t: 'Проверить Госуслуги, ФССП и Реестр повесток',
+              s: 'До покупки билета убедись, что нет запрета на выезд и долгов >30 тыс. ₽ у приставов.',
+              why: 'Если купить невозвратный билет при открытом ограничении ФССП или вручённой повестке — потеряешь деньги прямо на паспортном контроле.'
+            },
+            state.noPass ? {
+              id: 't0_pass_no',
+              t: 'Оформить загранпаспорт (можно биометрику на 10 лет без военного билета)',
+              s: 'Не покупай билеты и не оплачивай личное ведение, пока паспорт не на руках.',
+              why: 'Процесс с нуля или через МФЦ может занять месяцы. В закрытой группе за 1 500 ₽ есть проверенный контакт по загранпаспортам и все шаги подготовки в РФ на время ожидания.',
+              groupTag: 'В группе 1 500 ₽: контакт по оформлению заграна'
+            } : {
+              id: 't0_pass_yes',
+              t: 'Проверить срок загранпаспорта (>6 мес.) и сделать 2-й загран',
+              s: 'Второй биометрический загранпаспорт на 10 лет можно иметь законно одновременно с первым.',
+              why: 'Если первый потеряется, закончится в Азии или в нём кончатся страницы под штампы — второй загран спасает от возврата в РФ.'
+            }
+          ]
+        },
+        {
+          badge: 'Шаг 1 · За 2–3 недели',
+          title: 'Деньги, работа и права',
+          items: [
+            state.budget === 'tight' ? {
+              id: 's1_work_tight',
+              t: 'Запустить поиск удалёнки ЕЩЁ В РФ (ТГ-каналы и чаты)',
+              s: 'С бюджетом до 60 000 ₽ нельзя лететь «в пустоту» и проедать подушку.',
+              why: 'На HH и Авито высокая конкуренция и долгие отклики, а в профильных ТГ-каналах быстрее берут новичков на 30–50к ₽ — этого уже хватает на жизнь в Азии.',
+              groupTag: 'В группе 1 500 ₽: проверенные каналы с вакансиями'
+            } : {
+              id: 's1_work_comf',
+              t: 'Подготовить «подушку» и наметить план выхода на удалёнку через 2–3 недели после прилёта',
+              s: 'Запас от 60к ₽ позволяет спокойно выдохнуть после перелёта без паники.',
+              why: 'Не выгоришь на акклиматизации и спокойно найдёшь жильё и доход уже со свежей головой.'
+            },
+            {
+              id: 's1_bank',
+              t: 'Выделить один «чистый» банк в РФ + подготовить кредитки как резерв',
+              s: 'Один банк (например, Т-Банк) бережёшь под переводы в USDT и не палишь лишними операциями.',
+              why: 'Обычные карты РФ за границей не работают. Нужна связка «чистый банк → P2P → криптокарта (Bybit / Apple Pay)», чтобы платить телефоном, оплачивать визу и бронировать билеты.',
+              groupTag: 'В группе 1 500 ₽: точная схема банков, Bybit и Apple Pay'
+            },
+            state.license ? {
+              id: 's1_drv_yes',
+              t: 'Оформить МВУ (международное водительское удостоверение) к своим правам кат. А',
+              s: 'Делается через Госуслуги до вылета без пересдачи.',
+              why: 'В Азии почти весь локальный транспорт — это байк. Наличие категории А + МВУ спасает от лишних штрафов и проблем со страховкой.'
+            } : {
+              id: 's1_drv_no',
+              t: 'Продумать вопрос с правами кат. А и транспортом на месте',
+              s: 'Либо сдать в РФ до отъезда, либо заранее понимать варианты аренды/прав в Азии.',
+              why: 'Ездить на байке без категории А — риск регулярных штрафов на постах и недействительной медстраховки при ДТП.',
+              groupTag: 'В группе 1 500 ₽: инструкции и контакты по правам'
+            }
+          ]
+        },
+        {
+          badge: 'Шаг 2 · За 1–2 недели',
+          title: 'Закрываем тылы в России',
+          items: [
+            {
+              id: 's2_phone',
+              t: 'Оставить дома кнопочный телефон со старой РФ-симкой (и отключить автовыгрузку на iPhone!)',
+              s: 'Вставить основную банковскую симку в кнопку, проверить SMS от Сбера/Т-Банка и передать близким.',
+              why: 'Если симка останется с тобой и умрёт в роуминге или iPhone выгрузит приложение Сбера — потеряешь доступ к деньгам и Госуслугам на годы. Кнопочник у родных решает это на 100%, но не бери самую дешёвую 2G-звонилку: в ней современные симки часто не ловят сеть!'
+            },
+            {
+              id: 's2_trust',
+              t: 'Оформить генеральную доверенность у нотариуса + настроить Госключ',
+              s: 'Записываться к нотариусу нужно заранее — очередь бывает за 2 недели.',
+              why: 'С доверенностью родственник сможет перевыпустить карту/симку, закрыть авто, сделки или вопросы с госорганами без твоего прилёта в РФ.',
+              groupTag: 'В группе 1 500 ₽: готовый шаблон доверенности на 17 пунктов'
+            },
+            {
+              id: 's2_prep',
+              t: 'Вылечить зубы, продать лишнее на Авито, купить билет за месяц и подключить eSIM',
+              s: 'Билет за месяц задаёт жёсткий дедлайн, чтобы наконец сдвинуться с места.',
+              why: 'Стоматология и базовый чек-ап дома по ОМС экономят десятки тысяч, распродажа хлама на Авито добавляет кэш на старт, а eSIM даёт интернет в первые же минуты в аэропорту.'
+            }
+          ]
+        },
+        {
+          badge: `Шаг 3 · Вылет и ${cityObj.name}`,
+          title: 'Граница и первые часы на месте',
+          items: [
+            {
+              id: 's3_bag',
+              t: 'Собраться налегке в 1 рюкзак + подготовить обратную бронь (~700 ₽)',
+              s: 'Личный ориентир — рюкзак 20 л / 7 кг, без доплат за багаж. Пауэрбанк до 27 000 mAh.',
+              why: 'На границе и при посадке часто просят обратный билет (хватает недорогой брони или возвратного билета). А мощный пауэрбанк на 50 000 mAh заберут на досмотре в РФ!'
+            },
+            {
+              id: 's3_border',
+              t: 'Почистить телефон/мессенджеры перед границей и идти в электронную кабинку',
+              s: 'Подготовить спокойную туристическую легенду («отпуск/отдых на пару недель»).',
+              why: 'Электронные кабинки на паспортном контроле проходят быстрее и спокойнее, чем диалог с живым инспектором. Перед перелётом проверь чаты, заметки и фото.'
+            },
+            ...cityObj.arrivalSteps
+          ]
+        }
+      ];
+    }
+
+    function render(shouldSave) {
+      buildCities();
+      const c = DATA[state.country];
+      const cityObj = c.cities[state.city];
+      const est = getEstimate();
+
+      // Смета
+      document.getElementById('summaryLabel').textContent =
+        `${c.name} · ${cityObj.name} · ${state.pair ? '2 чел.' : '1 чел.'}`;
+      document.getElementById('totalSum').textContent = est.text;
+      document.getElementById('rowsBox').innerHTML = est.rows.map(r =>
+        `<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`
+      ).join('');
+
+      let tip = `<b>Про ${cityObj.name}:</b> ${cityObj.note}<br><br>`;
+      if (state.noPass) {
+        tip += '⚠️ <b>Без загранпаспорта:</b> сначала закрытая группа за <b>1 500 ₽</b> и подготовка документов, билеты и ведение — только после получения паспорта.';
+      } else if (state.budget === 'tight') {
+        tip += '💡 <b>До 60 000 ₽:</b> критично начать отклики по удалёнке в ТГ-каналах за 2–3 недели до вылета и снимать жильё на месте методом «сутки → месяц».';
+      } else {
+        tip += '🚀 <b>От 60 000 ₽:</b> запаса хватит спокойно вылететь, выдохнуть 2–3 недели и без спешки выбрать город и жильё.';
+      }
+      document.getElementById('tipBox').innerHTML = tip;
+
+      // Дорожная карта
+      const stages = buildRoadmapStages();
+      let total = 0, done = 0;
+      const roadHtml = stages.map(st => {
+        const itemsHtml = st.items.map(it => {
+          total++;
+          const isDone = !!state.checked[it.id];
+          if (isDone) done++;
+          const isExp = !!state.expanded[it.id];
+          return `
+            <div class="road-item ${isDone ? 'done' : ''} ${isExp ? 'expanded' : ''}" data-id="${it.id}">
+              <div class="road-main">
+                <input type="checkbox" class="road-check" ${isDone ? 'checked' : ''} />
+                <div class="road-content">
+                  <span class="road-name">${it.t}</span>
+                  <span class="road-short">${it.s}</span>
+                  <button type="button" class="road-why-btn">${isExp ? '▲ Скрыть пояснение' : '▼ Зачем это нужно и в чём подвох'}</button>
+                </div>
+              </div>
+              <div class="road-why">
+                ${it.why}
+                ${it.groupTag ? `<span class="group-note">🔐 ${it.groupTag}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="stage-title"><span class="stage-pill">${st.badge}</span><span>${st.title}</span></div>
+          ${itemsHtml}
+        `;
+      }).join('');
+
+      document.getElementById('roadmapBox').innerHTML = roadHtml;
+      document.getElementById('progressText').textContent = `${done} из ${total}`;
+      document.getElementById('progressFill').style.width = total ? `${Math.round(done * 100 / total)}%` : '0%';
+
+      document.querySelectorAll('.road-check').forEach(chk => {
+        chk.onchange = e => {
+          const id = e.target.closest('.road-item').dataset.id;
+          state.checked[id] = e.target.checked;
+          saveChecked(state.checked);
+          render(false);
+        };
+      });
+
+      document.querySelectorAll('.road-content').forEach(el => {
+        el.onclick = () => {
+          const id = el.closest('.road-item').dataset.id;
+          state.expanded[id] = !state.expanded[id];
+          render(false);
+        };
+      });
+
+      // Ловушки
+      const allTraps = [...CORE_TRAPS, ...c.traps];
+      document.getElementById('trapsBox').innerHTML = allTraps.map(t => `
+        <div class="trap-card">
+          <div class="trap-head"><span>⛔ ${t[0]}</span><span class="trap-loss">${t[1]}</span></div>
+          <div class="trap-body">${t[2]}</div>
+        </div>
+      `).join('');
+
+      if (shouldSave) {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => syncToSheet('Изучает план'), 900);
+      }
+    }
+
+    async function sendPost(payload, attempt = 1) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok && attempt < 2) {
+        await new Promise(r => setTimeout(r, 1200));
+        return sendPost(payload, attempt + 1);
+      }
+      return data;
+    }
+
+    async function syncToSheet(actionName) {
+      const c = DATA[state.country];
+      const cityObj = c.cities[state.city];
+      const est = getEstimate();
+      const statusEl = document.getElementById('syncStatus');
+      statusEl.textContent = 'Сохраняю...';
+
+      const payload = {
+        rowNum: rowNum,
+        tgId: userInfo.id,
+        username: userInfo.username,
+        name: userInfo.name,
+        country: c.name,
+        city: cityObj.name,
+        budget: state.budget === 'tight' ? 'До 60 000 ₽' : 'От 60 000 ₽',
+        passport: state.noPass ? 'Нет / оформляет' : 'Есть',
+        format: state.pair ? 'Вдвоём' : 'Один',
+        estimate: est.text,
+        action: actionName
+      };
+
+      try {
+        const res = await sendPost(payload);
+        if (res && res.rowNum) rowNum = res.rowNum;
+        statusEl.textContent = '✅ План сохранён';
+      } catch (e) {
+        statusEl.textContent = '';
+      }
+    }
+
+    async function chooseAction(actionName, startParam) {
+      await syncToSheet(actionName);
+      const link = `https://t.me/kovchegbvk_bot?start=${startParam}`;
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(link);
+        tg.close();
+      } else {
+        window.open(link, '_blank');
+      }
+    }
+
+    document.querySelectorAll('#countryGrid .pill').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#countryGrid .pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        state.country = b.dataset.country;
+        render(true);
+      };
+    });
+
+    document.querySelectorAll('#budgetGrid .pill').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#budgetGrid .pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        state.budget = b.dataset.budget;
+        render(true);
+      };
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      };
+    });
+
+    document.getElementById('optPair').onchange = e => { state.pair = e.target.checked; render(true); };
+    document.getElementById('optNoPass').onchange = e => { state.noPass = e.target.checked; render(true); };
+    document.getElementById('optLicense').onchange = e => { state.license = e.target.checked; render(false); };
+
+    render(true);
+  </script>
+</body>
+</html>
