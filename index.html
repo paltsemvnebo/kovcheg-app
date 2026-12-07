@@ -1011,6 +1011,8 @@
       }
     };
 
+    const cloud = (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') && tg.CloudStorage) ? tg.CloudStorage : null;
+
     function loadState() {
       const defaults = {
         country: 'india',
@@ -1018,7 +1020,8 @@
         checked: {},
         collapsedStages: {},
         settingsCollapsed: false,
-        filterTodoOnly: false
+        filterTodoOnly: false,
+        updatedAt: 0
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1037,9 +1040,88 @@
     const state = loadState();
     let rowNum = 0;
     let saveTimer = null;
+    let cloudTimer = null;
+    let userTouched = false;
 
-    function persistState() {
+    function saveToCloud() {
+      if (!cloud) return;
+      try {
+        const optsPayload = JSON.stringify({
+          country: state.country,
+          indiaOpts: state.indiaOpts,
+          collapsedStages: state.collapsedStages,
+          settingsCollapsed: state.settingsCollapsed,
+          filterTodoOnly: state.filterTodoOnly,
+          updatedAt: state.updatedAt || Date.now()
+        });
+        const donePayload = Object.keys(state.checked).join(',').slice(0, 4096);
+        if (optsPayload.length <= 4096) {
+          cloud.setItem('kovcheg_opts', optsPayload, () => {});
+        }
+        cloud.setItem('kovcheg_done', donePayload, () => {});
+      } catch (e) {}
+    }
+
+    function scheduleCloudSave() {
+      if (!cloud) return;
+      clearTimeout(cloudTimer);
+      cloudTimer = setTimeout(saveToCloud, 350);
+    }
+
+    function persistState(skipCloud) {
+      if (!skipCloud) {
+        userTouched = true;
+        state.updatedAt = Date.now();
+      }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (!skipCloud) scheduleCloudSave();
+    }
+
+    function hydrateFromCloud() {
+      if (!cloud) return;
+      try {
+        cloud.getItems(['kovcheg_opts', 'kovcheg_done'], (err, items) => {
+          if (err || !items || userTouched) return;
+          const rawOpts = items.kovcheg_opts || '';
+          const rawDone = items.kovcheg_done || '';
+
+          if (!rawOpts && !rawDone) {
+            if (Object.keys(state.checked).length > 0 || state.updatedAt > 0) {
+              saveToCloud();
+            }
+            return;
+          }
+
+          let cloudOpts = null;
+          if (rawOpts) {
+            try { cloudOpts = JSON.parse(rawOpts); } catch (e) {}
+          }
+          const cloudUpdatedAt = (cloudOpts && cloudOpts.updatedAt) ? Number(cloudOpts.updatedAt) : 0;
+
+          if (cloudUpdatedAt >= (state.updatedAt || 0) || Object.keys(state.checked).length === 0) {
+            if (cloudOpts) {
+              if (cloudOpts.country && COUNTRIES[cloudOpts.country]) state.country = cloudOpts.country;
+              if (cloudOpts.indiaOpts) state.indiaOpts = { ...COUNTRIES.india.defaultOpts, ...cloudOpts.indiaOpts };
+              if (cloudOpts.collapsedStages) state.collapsedStages = cloudOpts.collapsedStages;
+              if (typeof cloudOpts.settingsCollapsed === 'boolean') state.settingsCollapsed = cloudOpts.settingsCollapsed;
+              if (typeof cloudOpts.filterTodoOnly === 'boolean') state.filterTodoOnly = cloudOpts.filterTodoOnly;
+              state.updatedAt = cloudUpdatedAt || Date.now();
+            }
+            const nextChecked = {};
+            if (rawDone) {
+              rawDone.split(',').forEach(id => {
+                const clean = id.trim();
+                if (clean) nextChecked[clean] = true;
+              });
+            }
+            state.checked = nextChecked;
+            persistState(true);
+            render(false);
+          } else {
+            saveToCloud();
+          }
+        });
+      } catch (e) {}
     }
 
     function getActiveProgressStats() {
@@ -1448,6 +1530,7 @@
     };
 
     render(true);
+    hydrateFromCloud();
   </script>
 </body>
 </html>
