@@ -656,7 +656,7 @@
         <span class="offer-price">1 500 ₽ · навсегда</span>
       </div>
       <p class="offer-desc">Пошаговые видео (Bybit + как забрать <b>$20–30 бонуса</b>, Т-Банк, проверка выезда), шаблон доверенности на 17 пунктов, промокод на Cheq UPI с доплатой от меня, дешёвые eSIM (~50 ₽), проверенные кассы и менялы, каналы удалёнки и чат ребят на месте (плюс база по Вьетнаму и Непалу).</p>
-      <button type="button" class="offer-btn offer-btn-main" onclick="contactDima('group')">Написать Диме и зайти в группу (1 500 ₽)</button>
+      <button type="button" class="offer-btn offer-btn-main" onclick="contactDima('group')">Зайти в закрытую группу (1 500 ₽)</button>
     </div>
 
     <div class="offer-box">
@@ -670,7 +670,7 @@
   </div>
 
   <div class="footer-tools">
-    <span>Прогресс сохраняется на устройстве</span>
+    <span>Прогресс сохраняется в Telegram</span>
     <button type="button" class="reset-btn" id="resetProgressBtn">Сбросить галочки</button>
   </div>
 
@@ -690,6 +690,8 @@
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsUXBSHQY9mI65l6hHK92ODLSsPzSGceVr6y1Php7qC9qMfsxNwSvkMsahttiieIf4/exec';
+    // Вставь Deep Link из SmartSender (Growth Tools -> блок оплаты СБП 1 500 ₽), например: 'https://t.me/kovchegbvk_bot?start=ZGw6...'
+    const BOT_PAY_GROUP_URL = '';
     const STORAGE_KEY = 'kovcheg_v3_roadmap_state';
 
     const tg = window.Telegram && window.Telegram.WebApp;
@@ -1490,11 +1492,21 @@
 
     function contactDima(kind) {
       const actionMap = {
-        group: 'Клик: Группа 1 500 ₽',
+        group: BOT_PAY_GROUP_URL ? 'Клик: Группа 1 500 ₽ (СБП в боте)' : 'Клик: Группа 1 500 ₽',
         mentor: 'Клик: Ведение 5 000 ₽',
         passport: 'Клик: Вопрос по заграну'
       };
       syncToSheet(actionMap[kind] || 'Клик: Написать Диме');
+
+      if (kind === 'group' && BOT_PAY_GROUP_URL) {
+        if (tg && tg.openTelegramLink) {
+          tg.openTelegramLink(BOT_PAY_GROUP_URL);
+          if (tg.close) tg.close();
+        } else {
+          window.open(BOT_PAY_GROUP_URL, '_blank');
+        }
+        return;
+      }
 
       const text = buildDimaMessage(kind);
       const url = `https://t.me/paltsemvnebo?text=${encodeURIComponent(text)}`;
