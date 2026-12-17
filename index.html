@@ -148,6 +148,44 @@
       padding: 7px 9px; border-radius: 10px; background: var(--surface-subtle);
     }
 
+    .start-card {
+      background: var(--sec); border: 1px solid var(--accent-border); border-radius: 16px;
+      padding: 13px 14px; margin-bottom: 12px;
+    }
+    .start-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+    .start-step { font-size: 12.5px; color: var(--hint); line-height: 1.48; padding: 3px 0; }
+    .start-step b { color: var(--text); }
+
+    .filter-chip {
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--hint);
+      font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .filter-chip.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+    .stage-done-strip {
+      background: var(--green-soft); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px;
+      padding: 10px 13px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--green);
+    }
+
+    .group-box { margin-top: 8px; border-radius: 10px; background: var(--surface-subtle); overflow: hidden; }
+    .group-toggle {
+      width: 100%; display: flex; align-items: center; gap: 6px; background: none; border: none;
+      color: var(--hint); font-size: 12px; text-align: left; padding: 8px 10px; cursor: pointer; line-height: 1.35;
+    }
+    .group-preview { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .group-box.open .group-preview { display: none; }
+    .group-open-label { display: none; flex: 1; font-weight: 700; color: var(--text); }
+    .group-box.open .group-open-label { display: inline; }
+    .group-chev { font-size: 11px; transition: transform .2s ease; flex: 0 0 auto; }
+    .group-box.open .group-chev { transform: rotate(90deg); }
+    .group-body { display: none; padding: 0 10px 9px; font-size: 12.5px; color: var(--hint); line-height: 1.45; }
+    .group-box.open .group-body { display: block; }
+    .group-box .group-body b { color: var(--text); }
+
+    .compare-hint { font-size: 11.5px; color: var(--hint); line-height: 1.45; margin: 0 2px 10px; }
+    .compare-more { margin: 0 2px 4px; }
+    .disclaimer { margin: 10px 2px 0; font-size: 11px; color: var(--hint); line-height: 1.45; opacity: 0.85; }
+
     .group-line {
       margin-top: 8px; font-size: 12.5px; color: var(--hint); line-height: 1.45;
       display: flex; gap: 6px; align-items: flex-start;
@@ -480,7 +518,7 @@
           code: 'india', flag: '🇮🇳', name: 'Индия',
           stages: [
             {
-              id: 'in2', badge: 'Этап 2', title: 'Сезон, виза и билет', subtitle: 'за ~1 месяц до вылета',
+              id: 'in2', badge: '🇮🇳 Этап 2', title: 'Сезон, виза и билет', subtitle: 'за ~1 месяц до вылета',
               blocks: [
                 {
                   id: 'in21', num: '2.1', title: 'Выбор города по сезону (Гоа vs Манали/Вашишт)',
@@ -511,7 +549,7 @@
               ]
             },
             {
-              id: 'in4', badge: 'Этап 4', title: 'Прилёт и дорога до места', subtitle: 'первые 48 часов',
+              id: 'in4', badge: '🇮🇳 Этап 4', title: 'Прилёт и дорога до места', subtitle: 'первые 48 часов',
               blocks: [
                 {
                   id: 'in41', num: '4.1', title: 'Аэропорт и дорога до города (ветка по локации)',
@@ -547,7 +585,7 @@
               ]
             },
             {
-              id: 'in5', badge: 'Этап 5', title: 'Жильё, быт и куда дальше после 90 дней', subtitle: '',
+              id: 'in5', badge: '🇮🇳 Этап 5', title: 'Жильё, быт и куда дальше после 90 дней', subtitle: '',
               blocks: [
                 {
                   id: 'in51', num: '5.1', title: 'Жильё на месяц, ценовые зоны и еда',
@@ -575,7 +613,7 @@
           code: 'vietnam', flag: '🇻🇳', name: 'Вьетнам',
           stages: [
             {
-              id: 'vn2', badge: 'Этап 2', title: 'Выбор города, виза и билет', subtitle: 'за 2–4 недели до вылета',
+              id: 'vn2', badge: '🇻🇳 Этап 2', title: 'Выбор города, виза и билет', subtitle: 'за 2–4 недели до вылета',
               blocks: [
                 {
                   id: 'vn21', num: '2.1', title: 'Честный выбор города (Далат vs Нячанг/Дананг vs Муйне)',
@@ -598,7 +636,7 @@
               ]
             },
             {
-              id: 'vn3', badge: 'Этап 3', title: 'Приложения и секреты до посадки', subtitle: 'за 3–7 дней',
+              id: 'vn3', badge: '🇻🇳 Этап 3', title: 'Приложения и секреты до посадки', subtitle: 'за 3–7 дней',
               blocks: [
                 {
                   id: 'vn31', num: '3.1', title: 'Приложения, регистрация Zalo строго в РФ и голос в Переводчике',
@@ -613,7 +651,7 @@
               ]
             },
             {
-              id: 'vn4', badge: 'Этап 4', title: 'Прилёт, бесплатная eSIM с визы и дорога', subtitle: 'первые 48 часов',
+              id: 'vn4', badge: '🇻🇳 Этап 4', title: 'Прилёт, бесплатная eSIM с визы и дорога', subtitle: 'первые 48 часов',
               blocks: [
                 {
                   id: 'vn41', num: '4.1', title: 'Аэропорт Хошимина и обмен в ювелирках 1:1',
@@ -646,7 +684,7 @@
               ]
             },
             {
-              id: 'vn5', badge: 'Этап 5', title: 'Оплата, жильё по зонам, байки и визаран', subtitle: '',
+              id: 'vn5', badge: '🇻🇳 Этап 5', title: 'Оплата, жильё по зонам, байки и визаран', subtitle: '',
               blocks: [
                 {
                   id: 'vn51', num: '5.1', title: 'Оплата на месте: Bybit Pay, минималка 50 ₽ и местный счёт',
@@ -692,7 +730,7 @@
           code: 'nepal', flag: '🇳🇵', name: 'Непал',
           stages: [
             {
-              id: 'np2', badge: 'Этап 2', title: 'Выбор, виза и билет', subtitle: 'за 2–4 недели до вылета',
+              id: 'np2', badge: '🇳🇵 Этап 2', title: 'Выбор, виза и билет', subtitle: 'за 2–4 недели до вылета',
               blocks: [
                 {
                   id: 'np21', num: '2.1', title: 'Когда и зачем ехать в Непал',
@@ -714,7 +752,7 @@
               ]
             },
             {
-              id: 'np3', badge: 'Этап 3', title: 'Подготовка перед Непалом', subtitle: 'за 3–7 дней до прилёта',
+              id: 'np3', badge: '🇳🇵 Этап 3', title: 'Подготовка перед Непалом', subtitle: 'за 3–7 дней до прилёта',
               blocks: [
                 {
                   id: 'np31', num: '3.1', title: 'Приложения, энергия и одежда',
@@ -727,7 +765,7 @@
               ]
             },
             {
-              id: 'np4', badge: 'Этап 4', title: 'Прилёт и первые 48 часов', subtitle: '',
+              id: 'np4', badge: '🇳🇵 Этап 4', title: 'Прилёт и первые 48 часов', subtitle: '',
               blocks: [
                 {
                   id: 'np41', num: '4.1', title: 'Аэропорт Катманду, такси и постоянная SIM',
@@ -754,7 +792,7 @@
               ]
             },
             {
-              id: 'np5', badge: 'Этап 5', title: 'Жизнь на месте', subtitle: '1–3 месяц',
+              id: 'np5', badge: '🇳🇵 Этап 5', title: 'Жизнь на месте', subtitle: '1–3 месяц',
               blocks: [
                 {
                   id: 'np51', num: '5.1', title: 'Оплата, eSewa / Khalti и лайфхак без обменников',
@@ -901,6 +939,7 @@
         gender: 'm',            // m | f
         tab: 'map',             // map | money | group
         budgetMode: 'solo',     // solo | pair
+        hideDone: false,
         openStages: { c0: true },
         checked: {},
         updatedAt: 0
@@ -922,6 +961,7 @@
 
     const state = loadState();
     const uiOpenNotes = new Set();
+    const uiOpenGroups = new Set();
     let rowNum = 0;
     let saveTimer = null;
     let cloudTimer = null;
@@ -941,6 +981,7 @@
           gender: state.gender,
           tab: state.tab,
           budgetMode: state.budgetMode,
+          hideDone: state.hideDone,
           openStages: state.openStages,
           updatedAt: state.updatedAt || Date.now()
         });
@@ -977,6 +1018,7 @@
               if (cloudOpts.gender === 'm' || cloudOpts.gender === 'f') state.gender = cloudOpts.gender;
               if (cloudOpts.tab === 'map' || cloudOpts.tab === 'money' || cloudOpts.tab === 'group') state.tab = cloudOpts.tab;
               if (cloudOpts.budgetMode === 'solo' || cloudOpts.budgetMode === 'pair') state.budgetMode = cloudOpts.budgetMode;
+              if (typeof cloudOpts.hideDone === 'boolean') state.hideDone = cloudOpts.hideDone;
               if (cloudOpts.openStages) state.openStages = { c0: true, ...cloudOpts.openStages };
               state.updatedAt = cloudUpdatedAt || Date.now();
             }
@@ -1112,13 +1154,36 @@
       </div>`;
     }
 
+    function blockVisibleTasks(bl) {
+      const out = [];
+      (bl.tasks || []).forEach(t => { if (taskVisible(t)) out.push(t); });
+      (bl.subs || []).forEach(s => (s.tasks || []).forEach(t => { if (taskVisible(t)) out.push(t); }));
+      return out;
+    }
+
+    function renderGroupBox(bl) {
+      if (bl.group.indexOf('<button') !== -1) {
+        return `<div class="group-line"><span class="ico">📎</span><span>${bl.group}</span></div>`;
+      }
+      const open = uiOpenGroups.has(bl.id);
+      const plain = bl.group.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const preview = plain.length > 74 ? plain.slice(0, 74).trim() + '…' : plain;
+      return `<div class="group-box ${open ? 'open' : ''}" data-group="${bl.id}">
+        <button type="button" class="group-toggle"><span>📎</span><span class="group-preview">В закрытой группе: ${preview}</span><span class="group-open-label">В закрытой группе</span><span class="group-chev">▸</span></button>
+        <div class="group-body">${bl.group}</div>
+      </div>`;
+    }
+
     function renderBlock(bl) {
-      const tasks = (bl.tasks || []).filter(taskVisible);
-      const subs = (bl.subs || []).map(s => ({ label: s.label, note: s.note, tasks: (s.tasks || []).filter(taskVisible) })).filter(s => s.tasks.length);
-      const allTasks = tasks.concat(...subs.map(s => s.tasks));
-      if (!allTasks.length) return '';
-      const doneCount = allTasks.filter(t => state.checked[t.id]).length;
-      const blDone = allTasks.length > 0 && doneCount === allTasks.length;
+      const hideDone = !!state.hideDone;
+      const all = blockVisibleTasks(bl);
+      if (!all.length) return '';
+      const doneCount = all.filter(t => state.checked[t.id]).length;
+      const blDone = doneCount === all.length;
+      const keep = t => !(hideDone && state.checked[t.id]);
+      const tasks = (bl.tasks || []).filter(t => taskVisible(t) && keep(t));
+      const subs = (bl.subs || []).map(s => ({ label: s.label, note: s.note, tasks: (s.tasks || []).filter(t => taskVisible(t) && keep(t)) })).filter(s => s.tasks.length);
+      if (!tasks.length && !subs.length) return '';
 
       const subsHtml = subs.map((s, i) => `
         <div class="sub-head">${s.label}</div>
@@ -1135,13 +1200,16 @@
         ${subsHtml}
         ${(bl.info || []).map(x => `<div class="info-line">${x}</div>`).join('')}
         ${bl.note ? renderNote(bl.id, bl.note) : ''}
-        ${bl.group ? `<div class="group-line"><span class="ico">📎</span><span>${bl.group}</span></div>` : ''}
+        ${bl.group ? renderGroupBox(bl) : ''}
       </div>`;
     }
 
     function renderStage(st) {
       const ss = stageStats(st);
       const allDone = ss.total > 0 && ss.done === ss.total;
+      if (state.hideDone && allDone) {
+        return `<div class="stage-done-strip">✓ ${st.badge} · ${st.title} — всё отмечено</div>`;
+      }
       const open = !!state.openStages[st.id];
       return `<div class="stage-card ${allDone ? 'stage-done' : ''} ${open ? '' : 'collapsed'}" data-stage="${st.id}">
         <button type="button" class="stage-head">
@@ -1176,16 +1244,36 @@
     function renderMap() {
       const container = document.getElementById('tabContent');
       const stats = getStats();
+      const allDone = stats.total > 0 && stats.done === stats.total;
       let html = `<div class="progress-card">
-        <div class="progress-top"><span>Выполнено <b>${stats.done} из ${stats.total}</b> (${stats.pct}%)</span>${stats.pct === 100 ? '<span>🎉</span>' : ''}</div>
+        <div class="progress-top">
+          <span>Выполнено <b>${stats.done} из ${stats.total}</b> (${stats.pct}%)</span>
+          <button type="button" class="filter-chip ${state.hideDone ? 'active' : ''}" id="hideDoneBtn">${state.hideDone ? 'Показать все' : 'Скрыть выполненные'}</button>
+        </div>
         <div class="progress-track"><div class="progress-fill" style="width:${stats.pct}%"></div></div>
       </div>`;
+
+      if (allDone) {
+        html += `<div class="start-card">
+          <div class="start-title">🎉 Все задачи карты отмечены!</div>
+          <div class="start-step">Ты прошёл всю дорожную карту. Если что-то поменялось — сними галочку или загляни в «💰 Деньги и сборы».</div>
+        </div>`;
+      } else if (stats.done === 0) {
+        html += `<div class="start-card">
+          <div class="start-title">🚀 С чего начать (займёт 5 минут)</div>
+          <div class="start-step"><b>1.</b> Выбери страну в фильтре сверху — или оставь «Пока не выбрал» и сравни 3 страны в конце карты.</div>
+          <div class="start-step"><b>2.</b> Отметь галочкой первые шаги Этапа 0 — проверку запрета на выезд и загранпаспорт.</div>
+          <div class="start-step"><b>3.</b> Загляни во вкладку «💰 Деньги и сборы» — там смета по 8 городам на 1-й месяц.</div>
+        </div>`;
+      }
 
       html += CONTENT.core.map(renderStage).join('');
 
       html += `<div class="section-title">🌍 Этап 4 · В стране</div>`;
       if (state.country === 'none') {
+        html += `<div class="compare-hint">Бюджет в сравнении — на жизнь в месяц без билета и визы. Итог на 1-й месяц (с билетом и визой) — во вкладке «💰 Деньги и сборы».</div>`;
         html += renderCompare();
+        html += `<div class="compare-more"><button type="button" class="link-btn" id="gotoMoneyBtn">💰 Сравнить сметы по 8 городам →</button></div>`;
       } else {
         const c = CONTENT.countries[state.country];
         html += `<div class="country-bar">
@@ -1196,9 +1284,35 @@
       }
 
       html += `<div class="footer-tools"><span>Прогресс сохраняется в Telegram</span><button type="button" class="reset-btn" id="resetProgressBtn">Сбросить галочки</button></div>`;
+      html += `<div class="disclaimer">Личный опыт автора, не юридическая консультация. Актуально на декабрь 2026 — проверяй цены, визы и правила перед вылетом.</div>`;
       container.innerHTML = html;
 
       // Обработчики карты
+      const hideBtn = document.getElementById('hideDoneBtn');
+      if (hideBtn) hideBtn.onclick = () => {
+        state.hideDone = !state.hideDone;
+        persistState();
+        renderTab();
+      };
+
+      const gotoMoney = document.getElementById('gotoMoneyBtn');
+      if (gotoMoney) gotoMoney.onclick = () => {
+        state.tab = 'money';
+        persistState();
+        render();
+        window.scrollTo({ top: 0 });
+        scheduleSync('Смотрит смету');
+      };
+
+      container.querySelectorAll('.group-toggle').forEach(btn => {
+        btn.onclick = () => {
+          const box = btn.closest('.group-box');
+          const id = box.dataset.group;
+          if (uiOpenGroups.has(id)) uiOpenGroups.delete(id); else uiOpenGroups.add(id);
+          box.classList.toggle('open');
+        };
+      });
+
       container.querySelectorAll('.stage-head').forEach(btn => {
         btn.onclick = () => {
           const card = btn.closest('.stage-card');
@@ -1274,7 +1388,7 @@
           <div class="cell"><div class="cell-label">Еда (мес.)</div><div class="cell-val">${fmtK(city.food)}</div></div>
           <div class="cell wide"><div class="cell-label">Связь и быт</div><div class="cell-val">${fmtK(city.misc)}</div></div>
         </div>
-        <div class="city-total">Итого на 1-й месяц: <b>${calcTotal(city, mode)}</b></div>
+        <div class="city-total">Итого на 1-й месяц (билет + виза + жизнь): <b>${calcTotal(city, mode)}</b></div>
         <div class="city-note">${city.note}</div>
       </div>`;
     }
@@ -1285,7 +1399,7 @@
       let html = `<div class="money-head">
         <div>
           <div class="money-title">💰 Ориентир бюджета на 1-й месяц</div>
-          <div class="money-sub">«без сказок» · цены в рублях</div>
+          <div class="money-sub">«без сказок» · в рублях · итог = билет + виза + 1-й месяц</div>
         </div>
         <div class="seg">
           <button type="button" class="seg-btn ${mode === 'solo' ? 'active' : ''}" data-bmode="solo">1 чел</button>
