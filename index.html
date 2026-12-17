@@ -128,20 +128,17 @@
       margin: 11px 0 6px; line-height: 1.35;
     }
 
-    /* Суть / подвох */
+    /* Суть и подвох */
     .note-box {
-      margin-top: 8px; border-radius: 10px; background: rgba(245, 158, 11, 0.07);
-      border: 1px solid rgba(245, 158, 11, 0.22); overflow: hidden;
+      margin-top: 8px; border-radius: 10px; background: var(--surface-subtle);
+      border: 1px solid var(--border); padding: 8px 10px;
     }
-    .note-toggle {
-      width: 100%; background: none; border: none; color: var(--accent); font-size: 12.5px;
-      font-weight: 700; text-align: left; padding: 8px 10px; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    .note-label {
+      font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 3px;
     }
-    .note-chev { font-size: 11px; transition: transform .2s ease; }
-    .note-box.open .note-chev { transform: rotate(180deg); }
-    .note-body { padding: 0 10px 9px; font-size: 12.5px; color: var(--hint); line-height: 1.5; display: none; }
-    .note-box.open .note-body { display: block; }
+    .note-body { font-size: 12.5px; color: var(--hint); line-height: 1.5; }
+    .note-body b { color: var(--text); }
 
     .info-line {
       margin-top: 7px; font-size: 12.5px; color: var(--hint); line-height: 1.45;
@@ -167,36 +164,25 @@
       padding: 10px 13px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--green);
     }
 
-    .group-box { margin-top: 8px; border-radius: 10px; background: var(--surface-subtle); overflow: hidden; }
-    .group-toggle {
-      width: 100%; display: flex; align-items: center; gap: 6px; background: none; border: none;
-      color: var(--hint); font-size: 12px; text-align: left; padding: 8px 10px; cursor: pointer; line-height: 1.35;
+    .group-box {
+      margin-top: 9px; border-radius: 10px; background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--accent); padding: 8px 10px;
     }
-    .group-preview { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .group-box.open .group-preview { display: none; }
-    .group-open-label { display: none; flex: 1; font-weight: 700; color: var(--text); }
-    .group-box.open .group-open-label { display: inline; }
-    .group-chev { font-size: 11px; transition: transform .2s ease; flex: 0 0 auto; }
-    .group-box.open .group-chev { transform: rotate(90deg); }
-    .group-body { display: none; padding: 0 10px 9px; font-size: 12.5px; color: var(--hint); line-height: 1.45; }
-    .group-box.open .group-body { display: block; }
-    .group-box .group-body b { color: var(--text); }
-
-    .compare-hint { font-size: 11.5px; color: var(--hint); line-height: 1.45; margin: 0 2px 10px; }
-    .compare-more { margin: 0 2px 4px; }
-    .disclaimer { margin: 10px 2px 0; font-size: 11px; color: var(--hint); line-height: 1.45; opacity: 0.85; }
-
-    .group-line {
-      margin-top: 8px; font-size: 12.5px; color: var(--hint); line-height: 1.45;
-      display: flex; gap: 6px; align-items: flex-start;
+    .group-label {
+      font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 3px;
     }
-    .group-line .ico { flex: 0 0 auto; }
-    .group-line b { color: var(--text); }
+    .group-body { font-size: 12.5px; color: var(--hint); line-height: 1.45; }
+    .group-body b { color: var(--text); }
     .attach-btn {
       display: inline-block; margin-top: 4px; font-size: 12.5px; font-weight: 700;
       color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
       border-radius: 999px; padding: 6px 11px; cursor: pointer;
     }
+
+    .compare-hint { font-size: 11.5px; color: var(--hint); line-height: 1.45; margin: 0 2px 10px; }
+    .compare-more { margin: 0 2px 4px; }
+    .disclaimer { margin: 10px 2px 0; font-size: 11px; color: var(--hint); line-height: 1.45; opacity: 0.85; }
 
     /* Секция Этап 4 / сравнение */
     .section-title {
@@ -235,6 +221,15 @@
     .seg-btn { border: none; background: none; color: var(--hint); font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
     .seg-btn.active { background: var(--accent); color: #0e1318; }
 
+    .tune-card { background: var(--sec); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; margin-bottom: 12px; }
+    .tune-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tune-title { font-size: 13px; font-weight: 800; }
+    .tune-sub { font-size: 11.5px; color: var(--hint); line-height: 1.4; margin: 3px 0 4px; }
+    .tune-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
+    .tune-label { flex: 0 0 96px; font-size: 11.5px; font-weight: 700; color: var(--hint); padding-top: 6px; line-height: 1.25; }
+    .tune-row .chips { gap: 5px; }
+    .tune-row .chip { font-size: 11.5px; padding: 5px 8px; }
+
     .budget-country { font-size: 13px; font-weight: 800; margin: 12px 2px 6px; }
     .city-card {
       background: var(--sec); border: 1px solid var(--border); border-radius: 14px;
@@ -253,16 +248,6 @@
 
     .plain-card { background: var(--sec); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; }
 
-    .script-card { background: var(--sec); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; }
-    .script-title { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
-    .script-text { font-size: 12.5px; color: var(--hint); background: var(--surface-subtle); border-radius: 9px; padding: 8px 9px; white-space: pre-wrap; line-height: 1.45; }
-    .copy-btn {
-      margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--accent);
-      background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 999px;
-      padding: 7px 12px; cursor: pointer;
-    }
-    .copy-btn.copied { color: var(--green); background: var(--green-soft); border-color: rgba(16, 185, 129, 0.4); }
-
     /* Вкладка Закрытая группа */
     .group-hero { background: var(--sec); border: 1px solid var(--border); border-radius: 16px; padding: 15px 14px; margin-bottom: 10px; }
     .group-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -280,6 +265,7 @@
     .cta-btn { width: 100%; border: none; border-radius: 13px; padding: 13px 14px; font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1.3; }
     .cta-main { background: var(--accent); color: #0e1318; }
     .cta-alt { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .chat-link { display: block; text-align: center; text-decoration: none; box-sizing: border-box; }
     .cta-note { font-size: 11.5px; color: var(--hint); text-align: center; margin-top: 7px; }
     .inline-link { color: var(--accent); font-weight: 700; text-decoration: none; }
 
@@ -342,8 +328,7 @@
        3) COMPARE           — сравнение 3 стран (режим «Пока не выбрал»)
        4) BUDGET            — бюджет 8 городов (вкладка «Деньги и сборы»)
        5) PACKING           — чек-лист рюкзака/аптечки
-       6) SCRIPTS           — 2 шаблона для копирования
-       7) GROUP_TAB         — вкладка «Закрытая группа»
+       6) GROUP_TAB         — вкладка «Закрытая группа»
        ===================================================================== */
 
     const CONTENT = {
@@ -367,8 +352,8 @@
             {
               id: 'c02', num: '0.2', title: 'Загранпаспорт (есть / оформляю)',
               tasks: [
-                { id: 'c02_1', text: '<b>Если паспорт уже есть:</b> убедиться, что действует <b>дольше 6 месяцев</b> с даты прилёта, и по возможности сделать второй биометрический на 10 лет <i>(спасает при утери, нехватке страниц и стыках штампов вроде Китай–Турция)</i>.' },
-                { id: 'c02_2', text: '<b>Если нет или &lt; 6 мес:</b> податься на <b>биометрический загранпаспорт на 10 лет</b> лично в МФЦ с криптокабиной <i>(с 5-летним не пустят в электронные кабинки в аэропорту — они есть в Москве и отчасти в Питере)</i> и на следующий день проверить статус <b>«Принято»</b> <i>(пока «Подано» — срок не идёт)</i>.' }
+                { id: 'c02_1', cond: 'passport:yes', text: '<b>Если паспорт уже есть:</b> убедиться, что действует <b>дольше 6 месяцев</b> с даты прилёта, и по возможности сделать второй биометрический на 10 лет <i>(спасает при утери, нехватке страниц и стыках штампов вроде Китай–Турция)</i>.' },
+                { id: 'c02_2', cond: 'passport:no', text: '<b>Если нет или &lt; 6 мес:</b> податься на <b>биометрический загранпаспорт на 10 лет</b> лично в МФЦ с криптокабиной <i>(с 5-летним не пустят в электронные кабинки в аэропорту — они есть в Москве и отчасти в Питере)</i> и на следующий день проверить статус <b>«Принято»</b> <i>(пока «Подано» — срок не идёт)</i>.' }
               ],
               note: 'Не покупай билеты до получения паспорта на руки — заранее не угадаешь точную латинскую транслитерацию имени и номер (за ошибку авиакомпании штрафуют). При этом ради электронных кабинок специально лететь через Москву или Питер в текущих условиях не рекомендую (подробнее про риски отмен — в Этапе 3.1).',
               group: `Контакт для ускорения и нюансы второго паспорта. <span class="male-only"><b>Только для мужчин:</b> если вопрос упёрся в отсутствие военного билета — не отчаивайся, есть железобетонный и юридически чистый вариант получить загран без военника (я сам через это проходил). <button type="button" class="attach-btn" onclick="contactDima('passport')">💬 Написать Диме в ЛС</button></span>`
@@ -384,8 +369,8 @@
             {
               id: 'c11', num: '1.1', title: 'Удалённая работа (зависит от подушки)',
               tasks: [
-                { id: 'c11_1', text: '<b>Если с собой до 60 000 ₽:</b> начать поиск удалёнки ещё в России через живые Telegram-биржи вакансий <i>(HH и Авито слишком тяжёлые)</i>.' },
-                { id: 'c11_2', text: '<b>Если с собой от 60 000 ₽:</b> наметить выход на удалёнку через <b>2–3 недели</b> после прилёта <i>(запас позволяет сначала выдохнуть и закрыть быт)</i>.' }
+                { id: 'c11_1', cond: 'budget:tight', text: '<b>Если с собой до 60 000 ₽:</b> начать поиск удалёнки ещё в России через живые Telegram-биржи вакансий <i>(HH и Авито слишком тяжёлые)</i>.' },
+                { id: 'c11_2', cond: 'budget:ok', text: '<b>Если с собой от 60 000 ₽:</b> наметить выход на удалёнку через <b>2–3 недели</b> после прилёта <i>(запас позволяет сначала выдохнуть и закрыть быт)</i>.' }
               ],
               note: 'С бюджетом до 60к на чужой земле деньги быстро тают на аренде — нужен базовый доход <b>40–45к ₽/мес</b> ещё до посадки <i>(одному хватает, вдвоём на один такой доход тяжело)</i>.',
               group: 'Список проверенных ТГ-бирж, где сам находил работу, алгоритм разбора вакансий + гайд по настройке нейросетей (ИИ-агента) для автопоиска вакансий и составления откликов.'
@@ -404,8 +389,8 @@
             {
               id: 'c13', num: '1.3', title: 'Водительские права и байки',
               tasks: [
-                { id: 'c13_1', text: '<b>Если есть категория А:</b> оформить в ГИБДД международное удостоверение (МВУ, <b>~3 200 ₽</b> за 1 день).' },
-                { id: 'c13_2', text: '<b>Если нет категории А:</b> учесть, что в Азии почти всё движение на байках <i>(в Таиланде или Индонезии потом реально получить местные права примерно до недели или на следующий день и <b>$100–150</b>)</i>.' }
+                { id: 'c13_1', cond: 'license:yes', text: '<b>Если есть категория А:</b> оформить в ГИБДД международное удостоверение (МВУ, <b>~3 200 ₽</b> за 1 день).' },
+                { id: 'c13_2', cond: 'license:no', text: '<b>Если нет категории А:</b> учесть, что в Азии почти всё движение на байках <i>(в Таиланде или Индонезии потом реально получить местные права примерно до недели или на следующий день и <b>$100–150</b>)</i>.' }
               ],
               note: 'При ДТП без нужной категории и МВУ туристическая страховка не выплатит ни копейки.',
               group: 'Рабочие нюансы езды, аренды, общения с полицией на месте и секреты, как и где сделать права за границей.'
@@ -518,7 +503,7 @@
           code: 'india', flag: '🇮🇳', name: 'Индия',
           stages: [
             {
-              id: 'in2', badge: '🇮🇳 Этап 2', title: 'Сезон, виза и билет', subtitle: 'за ~1 месяц до вылета',
+              id: 'in2', badge: '🇮🇳 Индия', title: 'Сезон, виза и билет', subtitle: 'за ~1 месяц до вылета',
               blocks: [
                 {
                   id: 'in21', num: '2.1', title: 'Выбор города по сезону (Гоа vs Манали/Вашишт)',
@@ -549,7 +534,7 @@
               ]
             },
             {
-              id: 'in4', badge: '🇮🇳 Этап 4', title: 'Прилёт и дорога до места', subtitle: 'первые 48 часов',
+              id: 'in4', badge: '🇮🇳 Индия', title: 'Прилёт и дорога до места', subtitle: 'первые 48 часов',
               blocks: [
                 {
                   id: 'in41', num: '4.1', title: 'Аэропорт и дорога до города (ветка по локации)',
@@ -558,14 +543,14 @@
                   ],
                   subs: [
                     {
-                      label: '🏔 Если Север (Манали / Вашишт):',
+                      label: '🏔 Если Север (Манали / Вашишт):', cond: 'indiaCity:north',
                       tasks: [
                         { id: 'in41_n1', text: 'Из аэропорта Дели вызвать <b>Uber</b> сразу на автовокзал и купить билет на ночной слипер-автобус в горы строго в <b>официальной кассе</b> (утром просыпаешься уже в Гималаях).' }
                       ],
                       note: 'Игнорируй уличных «помогаек» у входа на вокзал — они называют <b>~2 400 рупий</b> за билет, который в официальной кассе стоит <b>меньше 1 000 рупий</b>.'
                     },
                     {
-                      label: '🌴 Если Гоа (Арамболь):',
+                      label: '🌴 Если Гоа (Арамболь):', cond: 'indiaCity:goa',
                       tasks: [
                         { id: 'in41_g1', text: 'Долететь внутренним рейсом до Гоа (или доехать ночным автобусом, если прилетел в Мумбаи) и взять такси через местное приложение / <b>Prepaid Taxi</b> <i>(выгодно скооперироваться с другими русскими прямо у гейта и поделить машину пополам)</i>.' }
                       ]
@@ -585,7 +570,7 @@
               ]
             },
             {
-              id: 'in5', badge: '🇮🇳 Этап 5', title: 'Жильё, быт и куда дальше после 90 дней', subtitle: '',
+              id: 'in5', badge: '🇮🇳 Индия', title: 'Жильё, быт и куда дальше после 90 дней', subtitle: '',
               blocks: [
                 {
                   id: 'in51', num: '5.1', title: 'Жильё на месяц, ценовые зоны и еда',
@@ -613,7 +598,7 @@
           code: 'vietnam', flag: '🇻🇳', name: 'Вьетнам',
           stages: [
             {
-              id: 'vn2', badge: '🇻🇳 Этап 2', title: 'Выбор города, виза и билет', subtitle: 'за 2–4 недели до вылета',
+              id: 'vn2', badge: '🇻🇳 Вьетнам', title: 'Выбор города, виза и билет', subtitle: 'за 2–4 недели до вылета',
               blocks: [
                 {
                   id: 'vn21', num: '2.1', title: 'Честный выбор города (Далат vs Нячанг/Дананг vs Муйне)',
@@ -636,7 +621,7 @@
               ]
             },
             {
-              id: 'vn3', badge: '🇻🇳 Этап 3', title: 'Приложения и секреты до посадки', subtitle: 'за 3–7 дней',
+              id: 'vn3', badge: '🇻🇳 Вьетнам', title: 'Приложения и секреты до посадки', subtitle: 'за 3–7 дней',
               blocks: [
                 {
                   id: 'vn31', num: '3.1', title: 'Приложения, регистрация Zalo строго в РФ и голос в Переводчике',
@@ -651,7 +636,7 @@
               ]
             },
             {
-              id: 'vn4', badge: '🇻🇳 Этап 4', title: 'Прилёт, бесплатная eSIM с визы и дорога', subtitle: 'первые 48 часов',
+              id: 'vn4', badge: '🇻🇳 Вьетнам', title: 'Прилёт, бесплатная eSIM с визы и дорога', subtitle: 'первые 48 часов',
               blocks: [
                 {
                   id: 'vn41', num: '4.1', title: 'Аэропорт Хошимина и обмен в ювелирках 1:1',
@@ -684,7 +669,7 @@
               ]
             },
             {
-              id: 'vn5', badge: '🇻🇳 Этап 5', title: 'Оплата, жильё по зонам, байки и визаран', subtitle: '',
+              id: 'vn5', badge: '🇻🇳 Вьетнам', title: 'Оплата, жильё по зонам, байки и визаран', subtitle: '',
               blocks: [
                 {
                   id: 'vn51', num: '5.1', title: 'Оплата на месте: Bybit Pay, минималка 50 ₽ и местный счёт',
@@ -730,7 +715,7 @@
           code: 'nepal', flag: '🇳🇵', name: 'Непал',
           stages: [
             {
-              id: 'np2', badge: '🇳🇵 Этап 2', title: 'Выбор, виза и билет', subtitle: 'за 2–4 недели до вылета',
+              id: 'np2', badge: '🇳🇵 Непал', title: 'Выбор, виза и билет', subtitle: 'за 2–4 недели до вылета',
               blocks: [
                 {
                   id: 'np21', num: '2.1', title: 'Когда и зачем ехать в Непал',
@@ -752,7 +737,7 @@
               ]
             },
             {
-              id: 'np3', badge: '🇳🇵 Этап 3', title: 'Подготовка перед Непалом', subtitle: 'за 3–7 дней до прилёта',
+              id: 'np3', badge: '🇳🇵 Непал', title: 'Подготовка перед Непалом', subtitle: 'за 3–7 дней до прилёта',
               blocks: [
                 {
                   id: 'np31', num: '3.1', title: 'Приложения, энергия и одежда',
@@ -765,7 +750,7 @@
               ]
             },
             {
-              id: 'np4', badge: '🇳🇵 Этап 4', title: 'Прилёт и первые 48 часов', subtitle: '',
+              id: 'np4', badge: '🇳🇵 Непал', title: 'Прилёт и первые 48 часов', subtitle: '',
               blocks: [
                 {
                   id: 'np41', num: '4.1', title: 'Аэропорт Катманду, такси и постоянная SIM',
@@ -792,7 +777,7 @@
               ]
             },
             {
-              id: 'np5', badge: '🇳🇵 Этап 5', title: 'Жизнь на месте', subtitle: '1–3 месяц',
+              id: 'np5', badge: '🇳🇵 Непал', title: 'Жизнь на месте', subtitle: '1–3 месяц',
               blocks: [
                 {
                   id: 'np51', num: '5.1', title: 'Оплата, eSewa / Khalti и лайфхак без обменников',
@@ -893,17 +878,6 @@
       { id: 'pack_5', text: 'Аптечка: <b>Смекта, Лоперамид, Энтерофурил</b>, ибупрофен/парацетамол, антисептик <i>(йод в Индии трудно найти!)</i>.' }
     ];
 
-    const SCRIPTS = [
-      {
-        title: 'Вьетнамский скрипт на жильё (для Zalo / FB)',
-        text: 'Chào bạn, mình đã xem tin đăng phòng của homestay. Mình đang có nhu cầu thuê phòng và muốn hỏi thêm một chút thông tin. Khoảng vài tiếng nữa mình có thể qua xem phòng trực tiếp được không ạ? Mình sẵn sàng đến xem hôm nay. Bạn cho mình xin địa chỉ chính xác và thời gian thuận tiện để ghé qua nhé. Cảm ơn bạn nhiều!'
-      },
-      {
-        title: 'Обнуление баланса Apple ID (для смены страны в App Store)',
-        text: 'Я хочу изменить регион учётной записи, но на счёте осталось несколько рублей. Пожалуйста, обнулите мой баланс.'
-      }
-    ];
-
     const GROUP_TAB = {
       quote: [
         'Я не живу как блогер из Инстаграма — я живу <b>супердешёвую жизнь</b> и нахожу самые дешёвые методы во всём, в каждом аспекте. Всё, на чём можно сэкономить и где можно дополучить, — я это делаю.',
@@ -940,6 +914,7 @@
         tab: 'map',             // map | money | group
         budgetMode: 'solo',     // solo | pair
         hideDone: false,
+        answers: { passport: null, budget: null, license: null, indiaCity: null },
         openStages: { c0: true },
         checked: {},
         updatedAt: 0
@@ -951,6 +926,7 @@
         return {
           ...defaults,
           ...parsed,
+          answers: { ...defaults.answers, ...(parsed.answers || {}) },
           openStages: { ...defaults.openStages, ...(parsed.openStages || {}) },
           checked: parsed.checked || {}
         };
@@ -960,8 +936,6 @@
     }
 
     const state = loadState();
-    const uiOpenNotes = new Set();
-    const uiOpenGroups = new Set();
     let rowNum = 0;
     let saveTimer = null;
     let cloudTimer = null;
@@ -982,6 +956,7 @@
           tab: state.tab,
           budgetMode: state.budgetMode,
           hideDone: state.hideDone,
+          answers: state.answers,
           openStages: state.openStages,
           updatedAt: state.updatedAt || Date.now()
         });
@@ -1019,6 +994,7 @@
               if (cloudOpts.tab === 'map' || cloudOpts.tab === 'money' || cloudOpts.tab === 'group') state.tab = cloudOpts.tab;
               if (cloudOpts.budgetMode === 'solo' || cloudOpts.budgetMode === 'pair') state.budgetMode = cloudOpts.budgetMode;
               if (typeof cloudOpts.hideDone === 'boolean') state.hideDone = cloudOpts.hideDone;
+              if (cloudOpts.answers) state.answers = { passport: null, budget: null, license: null, indiaCity: null, ...cloudOpts.answers };
               if (cloudOpts.openStages) state.openStages = { c0: true, ...cloudOpts.openStages };
               state.updatedAt = cloudUpdatedAt || Date.now();
             }
@@ -1036,7 +1012,15 @@
 
     /* ===================== ПОДСЧЁТ ПРОГРЕССА ===================== */
 
-    function taskVisible(t) { return !(t.maleOnly && state.gender === 'f'); }
+    function condOk(cond) {
+      if (!cond) return true;
+      const parts = cond.split(':');
+      const ans = state.answers[parts[0]];
+      if (!ans) return true;
+      return ans === parts[1];
+    }
+
+    function taskVisible(t) { return !(t.maleOnly && state.gender === 'f') && condOk(t.cond); }
 
     function getAllStages() {
       const list = CONTENT.core.slice();
@@ -1050,7 +1034,7 @@
       const out = [];
       st.blocks.forEach(bl => {
         (bl.tasks || []).forEach(t => { if (taskVisible(t)) out.push(t); });
-        (bl.subs || []).forEach(s => (s.tasks || []).forEach(t => { if (taskVisible(t)) out.push(t); }));
+        (bl.subs || []).forEach(s => { if (!condOk(s.cond)) return; (s.tasks || []).forEach(t => { if (taskVisible(t)) out.push(t); }); });
       });
       return out;
     }
@@ -1069,10 +1053,6 @@
     }
 
     /* ===================== РЕНДЕР ===================== */
-
-    function esc(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
 
     function fmtK(r) {
       if (!r) return '';
@@ -1147,9 +1127,8 @@
     }
 
     function renderNote(noteId, html) {
-      const open = uiOpenNotes.has(noteId);
-      return `<div class="note-box ${open ? 'open' : ''}" data-note="${noteId}">
-        <button type="button" class="note-toggle"><span>💡 Суть / подвох</span><span class="note-chev">▾</span></button>
+      return `<div class="note-box">
+        <div class="note-label">💡 Суть и подвох</div>
         <div class="note-body">${html}</div>
       </div>`;
     }
@@ -1157,19 +1136,13 @@
     function blockVisibleTasks(bl) {
       const out = [];
       (bl.tasks || []).forEach(t => { if (taskVisible(t)) out.push(t); });
-      (bl.subs || []).forEach(s => (s.tasks || []).forEach(t => { if (taskVisible(t)) out.push(t); }));
+      (bl.subs || []).forEach(s => { if (!condOk(s.cond)) return; (s.tasks || []).forEach(t => { if (taskVisible(t)) out.push(t); }); });
       return out;
     }
 
     function renderGroupBox(bl) {
-      if (bl.group.indexOf('<button') !== -1) {
-        return `<div class="group-line"><span class="ico">📎</span><span>${bl.group}</span></div>`;
-      }
-      const open = uiOpenGroups.has(bl.id);
-      const plain = bl.group.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      const preview = plain.length > 74 ? plain.slice(0, 74).trim() + '…' : plain;
-      return `<div class="group-box ${open ? 'open' : ''}" data-group="${bl.id}">
-        <button type="button" class="group-toggle"><span>📎</span><span class="group-preview">В закрытой группе: ${preview}</span><span class="group-open-label">В закрытой группе</span><span class="group-chev">▸</span></button>
+      return `<div class="group-box">
+        <div class="group-label">🔐 В закрытой группе</div>
         <div class="group-body">${bl.group}</div>
       </div>`;
     }
@@ -1182,7 +1155,7 @@
       const blDone = doneCount === all.length;
       const keep = t => !(hideDone && state.checked[t.id]);
       const tasks = (bl.tasks || []).filter(t => taskVisible(t) && keep(t));
-      const subs = (bl.subs || []).map(s => ({ label: s.label, note: s.note, tasks: (s.tasks || []).filter(t => taskVisible(t) && keep(t)) })).filter(s => s.tasks.length);
+      const subs = (bl.subs || []).filter(s => condOk(s.cond)).map(s => ({ label: s.label, note: s.note, tasks: (s.tasks || []).filter(t => taskVisible(t) && keep(t)) })).filter(s => s.tasks.length);
       if (!tasks.length && !subs.length) return '';
 
       const subsHtml = subs.map((s, i) => `
@@ -1241,6 +1214,33 @@
       </div>`).join('');
     }
 
+    function renderTuneCard() {
+      const a = state.answers;
+      const rows = [
+        { key: 'passport', label: 'Загранпаспорт', opts: [['yes', '✅ Есть (> 6 мес)'], ['no', '❌ Нет / < 6 мес']] },
+        { key: 'budget', label: 'Подушка на старт', opts: [['tight', '💵 До 60 000 ₽'], ['ok', '💰 От 60 000 ₽']] },
+        { key: 'license', label: 'Права кат. А', opts: [['yes', '🏍 Есть'], ['no', '🚶 Нет']] }
+      ];
+      if (state.country === 'india') {
+        rows.push({ key: 'indiaCity', label: 'Куда в Индию', opts: [['north', '🏔 Север (Манали)'], ['goa', '🌴 Гоа (Арамболь)']] });
+      }
+      const answered = Object.values(a).some(v => v);
+      let html = `<div class="tune-card">
+        <div class="tune-head">
+          <span class="tune-title">🎯 Подстрой карту под себя</span>
+          ${answered ? '<button type="button" class="link-btn" id="resetTuneBtn">Сбросить</button>' : ''}
+        </div>
+        <div class="tune-sub">Необязательно: пока не ответишь — показываем оба варианта. После ответа останется только твой путь.</div>`;
+      rows.forEach(r => {
+        html += `<div class="tune-row">
+          <span class="tune-label">${r.label}</span>
+          <div class="chips">${r.opts.map(o => `<button type="button" class="chip ${a[r.key] === o[0] ? 'active' : ''}" data-answer="${r.key}" data-val="${o[0]}">${o[1]}</button>`).join('')}</div>
+        </div>`;
+      });
+      html += `</div>`;
+      return html;
+    }
+
     function renderMap() {
       const container = document.getElementById('tabContent');
       const stats = getStats();
@@ -1266,6 +1266,8 @@
           <div class="start-step"><b>3.</b> Загляни во вкладку «💰 Деньги и сборы» — там смета по 8 городам на 1-й месяц.</div>
         </div>`;
       }
+
+      html += renderTuneCard();
 
       html += CONTENT.core.map(renderStage).join('');
 
@@ -1304,14 +1306,23 @@
         scheduleSync('Смотрит смету');
       };
 
-      container.querySelectorAll('.group-toggle').forEach(btn => {
+      container.querySelectorAll('[data-answer]').forEach(btn => {
         btn.onclick = () => {
-          const box = btn.closest('.group-box');
-          const id = box.dataset.group;
-          if (uiOpenGroups.has(id)) uiOpenGroups.delete(id); else uiOpenGroups.add(id);
-          box.classList.toggle('open');
+          const key = btn.dataset.answer;
+          const val = btn.dataset.val;
+          state.answers[key] = state.answers[key] === val ? null : val;
+          persistState();
+          renderTab();
+          scheduleSync('Уточнил: ' + key);
         };
       });
+
+      const resetTune = document.getElementById('resetTuneBtn');
+      if (resetTune) resetTune.onclick = () => {
+        state.answers = { passport: null, budget: null, license: null, indiaCity: null };
+        persistState();
+        renderTab();
+      };
 
       container.querySelectorAll('.stage-head').forEach(btn => {
         btn.onclick = () => {
@@ -1320,15 +1331,6 @@
           state.openStages[id] = !state.openStages[id];
           persistState();
           card.classList.toggle('collapsed');
-        };
-      });
-
-      container.querySelectorAll('.note-toggle').forEach(btn => {
-        btn.onclick = () => {
-          const box = btn.closest('.note-box');
-          const id = box.dataset.note;
-          if (uiOpenNotes.has(id)) uiOpenNotes.delete(id); else uiOpenNotes.add(id);
-          box.classList.toggle('open');
         };
       });
 
@@ -1417,13 +1419,6 @@
       html += `<div class="section-title">🎒 Рюкзак до 10 кг + Документы + Аптечка</div>`;
       html += `<div class="plain-card"><div class="task-list">${PACKING.map(renderTask).join('')}</div></div>`;
 
-      html += `<div class="section-title">📋 Полезные шаблоны в 1 клик</div>`;
-      html += SCRIPTS.map((s, i) => `<div class="script-card">
-        <div class="script-title">${s.title}</div>
-        <div class="script-text">${esc(s.text)}</div>
-        <button type="button" class="copy-btn" data-script="${i}">📋 Скопировать</button>
-      </div>`).join('');
-
       container.innerHTML = html;
 
       container.querySelectorAll('.seg-btn').forEach(btn => {
@@ -1443,20 +1438,6 @@
           persistState();
           renderTab();
           scheduleSync('Отмечает чек-лист');
-        };
-      });
-
-      container.querySelectorAll('.copy-btn').forEach(btn => {
-        btn.onclick = () => {
-          const idx = Number(btn.dataset.script);
-          const text = SCRIPTS[idx] ? SCRIPTS[idx].text : '';
-          const done = () => {
-            btn.textContent = '✓ Скопировано';
-            btn.classList.add('copied');
-            setTimeout(() => { btn.textContent = '📋 Скопировать'; btn.classList.remove('copied'); }, 1800);
-          };
-          copyText(text, done);
-          scheduleSync('Копирует шаблон');
         };
       });
     }
@@ -1484,6 +1465,12 @@
         <div class="offer-title">🤝 Личное ведение — 5 000 ₽</div>
         <div class="offer-text">${g.mentor}</div>
         <button type="button" class="cta-btn cta-alt" onclick="contactDima('mentor')">🤝 Подробнее о личном ведении — 5 000 ₽</button>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-title">💬 Уже в группе и чате?</div>
+        <div class="offer-text">Возвращайся к общению с ребятами — чат участников всегда открыт.</div>
+        <a class="cta-btn cta-alt chat-link" href="https://t.me/+sB1gisQJPzk1NWQy" target="_blank" rel="noopener">💬 Открыть чат участников</a>
       </div>`;
 
       container.innerHTML = html;
@@ -1508,29 +1495,7 @@
       renderTabbar();
     }
 
-    /* ===================== КОПИРОВАНИЕ И ССЫЛКИ ===================== */
-
-    function copyText(text, done) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
-    }
-
-    function fallbackCopy(text, done) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        done();
-      } catch (e) {}
-    }
+    /* ===================== ССЫЛКИ ===================== */
 
     function openTgLink(url) {
       if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
