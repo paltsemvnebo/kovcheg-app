@@ -282,6 +282,10 @@
     .cta-main { background: var(--accent); color: #0e1318; }
     .cta-alt { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
     .cta-note { font-size: 11.5px; color: var(--hint); text-align: center; margin-top: 7px; }
+    .chat-card { background: var(--sec); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 12px; }
+    .chat-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .chat-text { font-size: 12.5px; color: var(--hint); line-height: 1.5; margin-bottom: 10px; }
+    .chat-btn { display: block; width: 100%; box-sizing: border-box; text-align: center; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .inline-link { color: var(--accent); font-weight: 700; text-decoration: none; }
 
     /* Футер-инструменты */
@@ -1283,6 +1287,25 @@
       return html;
     }
 
+    const CHAT_URL = 'https://t.me/pora_valite';
+
+    function renderChatCard() {
+      return `<div class="chat-card">
+        <div class="chat-title">💬 Есть вопросы по плану?</div>
+        <div class="chat-text">Что-то непонятно, нужно объяснить или дополнить — напиши в открытом чате. Отвечаю по мере возможности, а полезные ответы добавляю прямо в план.</div>
+        <button type="button" class="chat-btn" data-chat="1">💬 Открыть чат @pora_valite →</button>
+      </div>`;
+    }
+
+    function bindChatBtn(container) {
+      container.querySelectorAll('[data-chat]').forEach(btn => {
+        btn.onclick = () => {
+          syncToSheet('Перешёл в чат');
+          openTgLink(CHAT_URL);
+        };
+      });
+    }
+
     function renderMap() {
       const container = document.getElementById('tabContent');
       const stats = getStats();
@@ -1325,6 +1348,8 @@
       html += `<div class="section-title">🎒 Что брать с собой</div>`;
       html += `<div class="plain-card"><div class="task-list">${PACKING.map(renderTask).join('')}</div></div>`;
 
+      html += renderChatCard();
+
       html += `<div class="footer-tools"><span>Прогресс сохраняется в Telegram</span><button type="button" class="reset-btn" id="resetProgressBtn">Сбросить галочки</button></div>`;
       html += `<div class="disclaimer">Личный опыт автора, не юридическая консультация. Актуально на декабрь 2026 — проверяй цены, визы и правила перед вылетом.</div>`;
       container.innerHTML = html;
@@ -1336,6 +1361,8 @@
         persistState();
         renderTab();
       };
+
+      bindChatBtn(container);
 
       container.querySelectorAll('[data-answer]').forEach(btn => {
         btn.onclick = () => {
@@ -1509,9 +1536,11 @@
         <div class="offer-title">🤝 Личное ведение — 5 000 ₽</div>
         <div class="offer-text">${g.mentor}</div>
         <button type="button" class="cta-btn cta-alt" onclick="contactDima('mentor')">🤝 Подробнее о личном ведении — 5 000 ₽</button>
-      </div>`;
+      </div>
+      ${renderChatCard()}`;
 
       container.innerHTML = html;
+      bindChatBtn(container);
     }
 
     function renderTab() {
