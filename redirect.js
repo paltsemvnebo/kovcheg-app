@@ -27,8 +27,8 @@
   }
 
   var trackSent = false;
-  function trackClick_() {
-    if (trackSent) return;
+  function sendClick_() {
+    if (trackSent) return Promise.resolve();
     trackSent = true;
     var body = JSON.stringify({
       type: "redirect_click",
@@ -40,20 +40,16 @@
       device: detectDevice_()
     });
     try {
-      if (navigator.sendBeacon) {
-        var blob = new Blob([body], { type: "text/plain;charset=utf-8" });
-        if (navigator.sendBeacon(SCRIPT_URL, blob)) return;
-      }
-    } catch (ignore) {}
-    try {
-      fetch(SCRIPT_URL, {
+      return fetch(SCRIPT_URL, {
         method: "POST",
         keepalive: true,
         mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: body
       }).catch(function () {});
-    } catch (ignore) {}
+    } catch (ignore) {
+      return Promise.resolve();
+    }
   }
 
   var style = document.createElement("style");
@@ -84,8 +80,16 @@
       '</div>';
   }
 
-  trackClick_();
-  setTimeout(function () {
+  var redirected = false;
+  function go_() {
+    if (redirected) return;
+    redirected = true;
     window.location.replace(tgWebUrl);
-  }, 450);
+  }
+
+  var timer = setTimeout(go_, 1200);
+  sendClick_().then(function () {
+    clearTimeout(timer);
+    go_();
+  });
 })();
