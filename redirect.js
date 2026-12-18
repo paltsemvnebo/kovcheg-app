@@ -1,11 +1,60 @@
 (function () {
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsUXBSHQY9mI65l6hHK92ODLSsPzSGceVr6y1Php7qC9qMfsxNwSvkMsahttiieIf4/exec";
   var cfg = window.KOVCHEG_REDIRECT || {};
   var bot = cfg.bot || "kovchegbvk_bot";
   var startCode = cfg.start || "ZGw6MzUwMTE0";
   var sourceLabel = cfg.sourceLabel || "Ковчег Свободы";
 
+  var params = new URLSearchParams(window.location.search || "");
+  var postRef = params.get("p") || params.get("ref") || params.get("utm_content") || "profile";
+
   var tgWebUrl = "https://t.me/" + bot + "?start=" + encodeURIComponent(startCode);
   var tgAppUrl = "tg://resolve?domain=" + bot + "&start=" + encodeURIComponent(startCode);
+
+  function detectDevice_() {
+    var ua = navigator.userAgent || "";
+    var app = "Browser";
+    if (/Barcelona/i.test(ua)) app = "Threads App";
+    else if (/Instagram/i.test(ua)) app = "Instagram App";
+    else if (/FBAN|FBAV/i.test(ua)) app = "Meta App";
+    else if (/Telegram/i.test(ua)) app = "Telegram";
+
+    var os = "Other";
+    if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+    else if (/Android/i.test(ua)) os = "Android";
+    else if (/Macintosh|Windows|Linux/i.test(ua)) os = "Desktop";
+    return app + " / " + os;
+  }
+
+  var trackSent = false;
+  function trackClick_() {
+    if (trackSent) return;
+    trackSent = true;
+    var body = JSON.stringify({
+      type: "redirect_click",
+      source: sourceLabel,
+      start: startCode,
+      postRef: postRef,
+      page: window.location.pathname || "",
+      referrer: document.referrer || "",
+      device: detectDevice_()
+    });
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+        if (navigator.sendBeacon(SCRIPT_URL, blob)) return;
+      }
+    } catch (ignore) {}
+    try {
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        keepalive: true,
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: body
+      }).catch(function () {});
+    } catch (ignore) {}
+  }
 
   var style = document.createElement("style");
   style.textContent = [
@@ -30,12 +79,13 @@
         '<h1>Открываем калькулятор и план переезда в Telegram</h1>' +
         '<p>Если переход не сработал автоматически через секунду — нажми кнопку ниже (' + sourceLabel + ').</p>' +
         '<a class="btn" id="openBtn" href="' + tgWebUrl + '">🚀 Открыть план в Telegram</a>' +
-        '<a class="sub" href="' + tgAppUrl + '">Открыть сразу в приложении Telegram</a>' +
+        '<a class="sub" id="appBtn" href="' + tgAppUrl + '">Открыть сразу в приложении Telegram</a>' +
         '<div class="note">Индия · Вьетнам · Непал · Бесплатный расчёт за 1 мин</div>' +
       '</div>';
   }
 
+  trackClick_();
   setTimeout(function () {
     window.location.replace(tgWebUrl);
-  }, 250);
+  }, 450);
 })();
