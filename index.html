@@ -323,7 +323,6 @@
   <nav class="tabbar">
     <div class="tabbar-inner">
       <button type="button" class="tab-btn" data-tab="map"><span class="ico">🗺</span><span>Карта пути</span></button>
-      <button type="button" class="tab-btn" data-tab="money"><span class="ico">💰</span><span>Деньги и сборы</span></button>
       <button type="button" class="tab-btn" data-tab="group"><span class="ico">🔐</span><span>Закрытая группа</span></button>
     </div>
   </nav>
@@ -341,7 +340,7 @@
        1) CONTENT.core      — общее Ядро (Этапы 0–3)
        2) CONTENT.countries — Индия / Вьетнам / Непал (шаги на месте)
        3) COMPARE           — сравнение 3 стран (режим «Пока не выбрал»)
-       4) BUDGET            — бюджет 8 городов (вкладка «Деньги и сборы»)
+       4) BUDGET            — бюджет 8 городов (вкладка «Деньги и сборы» отключена 18.12.2026, код сохранён)
        5) PACKING           — чек-лист рюкзака/аптечки
        6) GROUP_TAB         — вкладка «Закрытая группа»
        ===================================================================== */
@@ -503,7 +502,7 @@
             {
               id: 'c33', num: '3.3', title: 'Рюкзак, онлайн-регистрация и граница РФ',
               tasks: [
-                { id: 'c33_1', text: 'Собраться в один рюкзак до <b>7–10 кг</b> (см. вкладку <b>💰 Деньги и сборы</b>), пауэрбанк брать до <b>~27 000 mAh / 100 Wh</b> — жёстко проверяют в основном на перелётах через Китай и азиатские страны, но сильно опасаться не стоит; просто сразу бери в пределах 100 Wh.' },
+                { id: 'c33_1', text: 'Собраться в один рюкзак до <b>7–10 кг</b> (список — в блоке <b>«🎒 Что брать с собой»</b> в конце карты), пауэрбанк брать до <b>~27 000 mAh / 100 Wh</b> — жёстко проверяют в основном на перелётах через Китай и азиатские страны, но сильно опасаться не стоит; просто сразу бери в пределах 100 Wh.' },
                 { id: 'c33_2', text: 'Пройти <b>онлайн-регистрацию на рейс</b> заранее до приезда в аэропорт <i>(защита от овербукинга — гарантирует посадочное место, если авиакомпания продала больше билетов, чем мест в салоне)</i>.' },
                 { id: 'c33_3', text: 'Разложить загранпаспорт, паспорт РФ и свидетельство о рождении по разным сумкам.' },
                 { id: 'c33_4', text: 'Не удалять Telegram, просто выйти из лишних чатов; заранее подготовить простую историю для пограничника — <b>«лечу в отпуск»</b>. Если спросят, почему отдыхать именно туда — отвечать чётко, без лишних слов; про переезд не рассказывать.' }
@@ -941,13 +940,15 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaults;
         const parsed = JSON.parse(raw);
-        return {
+        const merged = {
           ...defaults,
           ...parsed,
           answers: { ...defaults.answers, ...(parsed.answers || {}) },
           openStages: { ...defaults.openStages, ...(parsed.openStages || {}) },
           checked: parsed.checked || {}
         };
+        if (merged.tab !== 'map' && merged.tab !== 'group') merged.tab = 'map';
+        return merged;
       } catch (e) {
         return defaults;
       }
@@ -1010,7 +1011,7 @@
             if (cloudOpts) {
               if (cloudOpts.country === 'none' || (cloudOpts.country && CONTENT.countries[cloudOpts.country])) state.country = cloudOpts.country;
               if (cloudOpts.gender === 'm' || cloudOpts.gender === 'f') state.gender = cloudOpts.gender;
-              if (cloudOpts.tab === 'map' || cloudOpts.tab === 'money' || cloudOpts.tab === 'group') state.tab = cloudOpts.tab;
+              if (cloudOpts.tab === 'map' || cloudOpts.tab === 'group') state.tab = cloudOpts.tab;
               if (cloudOpts.budgetMode === 'solo' || cloudOpts.budgetMode === 'pair') state.budgetMode = cloudOpts.budgetMode;
               if (typeof cloudOpts.hideDone === 'boolean') state.hideDone = cloudOpts.hideDone;
               if (cloudOpts.answers) state.answers = { passport: null, budget: null, license: null, indiaCity: null, ...cloudOpts.answers };
@@ -1297,14 +1298,13 @@
       if (allDone) {
         html += `<div class="start-card">
           <div class="start-title">🎉 Все задачи карты отмечены!</div>
-          <div class="start-step">Ты прошёл всю дорожную карту. Если что-то поменялось — сними галочку или загляни в «💰 Деньги и сборы».</div>
+          <div class="start-step">Ты прошёл всю дорожную карту. Если что-то поменялось — сними галочку или загляни в «🔐 Закрытая группа».</div>
         </div>`;
       } else if (stats.done === 0) {
         html += `<div class="start-card">
           <div class="start-title">🚀 С чего начать (займёт 5 минут)</div>
           <div class="start-step"><b>1.</b> Выбери страну в фильтре сверху — или оставь «Пока не выбрал» и сравни 3 страны в конце карты.</div>
           <div class="start-step"><b>2.</b> Отметь галочкой первые шаги Этапа 0 — проверку запрета на выезд и загранпаспорт.</div>
-          <div class="start-step"><b>3.</b> Загляни во вкладку «💰 Деньги и сборы» — там смета по 8 городам на 1-й месяц.</div>
         </div>`;
       }
 
@@ -1312,19 +1312,18 @@
 
       html += CONTENT.core.map(renderStage).join('');
 
-      html += `<div class="section-title">🌍 Этап 4 · В стране</div>`;
-      if (state.country === 'none') {
-        html += `<div class="compare-hint">Бюджет в сравнении — на жизнь в месяц без билета и визы. Итог на 1-й месяц (с билетом и визой) — во вкладке «💰 Деньги и сборы».</div>`;
-        html += renderCompare();
-        html += `<div class="compare-more"><button type="button" class="link-btn" id="gotoMoneyBtn">💰 Сравнить сметы по 8 городам →</button></div>`;
-      } else {
+      if (state.country !== 'none') {
         const c = CONTENT.countries[state.country];
+        html += `<div class="section-title">🌍 Этап 4 · В стране</div>`;
         html += `<div class="country-bar">
           <span class="country-bar-name">${c.flag} ${c.name}</span>
           <button type="button" class="link-btn" id="resetCountryBtn">Сменить страну</button>
         </div>`;
         html += c.stages.map(renderStage).join('');
       }
+
+      html += `<div class="section-title">🎒 Что брать с собой</div>`;
+      html += `<div class="plain-card"><div class="task-list">${PACKING.map(renderTask).join('')}</div></div>`;
 
       html += `<div class="footer-tools"><span>Прогресс сохраняется в Telegram</span><button type="button" class="reset-btn" id="resetProgressBtn">Сбросить галочки</button></div>`;
       html += `<div class="disclaimer">Личный опыт автора, не юридическая консультация. Актуально на декабрь 2026 — проверяй цены, визы и правила перед вылетом.</div>`;
@@ -1336,15 +1335,6 @@
         state.hideDone = !state.hideDone;
         persistState();
         renderTab();
-      };
-
-      const gotoMoney = document.getElementById('gotoMoneyBtn');
-      if (gotoMoney) gotoMoney.onclick = () => {
-        state.tab = 'money';
-        persistState();
-        render();
-        window.scrollTo({ top: 0 });
-        scheduleSync('Смотрит смету');
       };
 
       container.querySelectorAll('[data-answer]').forEach(btn => {
@@ -1525,9 +1515,8 @@
     }
 
     function renderTab() {
-      if (state.tab === 'map') renderMap();
-      else if (state.tab === 'money') renderMoney();
-      else renderGroup();
+      if (state.tab === 'group') renderGroup();
+      else renderMap();
     }
 
     function renderTabbar() {
@@ -1648,7 +1637,7 @@
         persistState();
         render();
         window.scrollTo({ top: 0 });
-        scheduleSync(tab === 'map' ? 'Изучает карту' : tab === 'money' ? 'Смотрит смету' : 'Смотрит блок группы');
+        scheduleSync(tab === 'map' ? 'Изучает карту' : 'Смотрит блок группы');
       };
     });
 
