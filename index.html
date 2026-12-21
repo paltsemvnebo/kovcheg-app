@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Маяк · Новый берег — План переезда в Азию</title>
+  <title>МАЯК | новый берег — План переезда в Азию</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -315,7 +315,7 @@
 </head>
 <body>
   <div class="top-bar">
-    <span class="badge">🔦 Маяк · Новый берег</span>
+    <span class="badge">🔦 МАЯК | новый берег</span>
     <span class="sync-pill" id="syncStatus"></span>
   </div>
 
@@ -1625,16 +1625,16 @@
       const stats = getStats();
 
       if (kind === 'passport') {
-        return 'Привет, Дима! Смотрю Mini App «Маяк · Новый берег» (страна: ' + countryName + ', пол: ' + genderName + '). У меня вопрос по оформлению загранпаспорта без военного билета — подскажешь, какие есть варианты?';
+        return 'Привет, Дима! Смотрю Mini App «МАЯК | новый берег» (страна: ' + countryName + ', пол: ' + genderName + '). У меня вопрос по оформлению загранпаспорта без военного билета — подскажешь, какие есть варианты?';
       }
       if (kind === 'mentor') {
         return [
-          'Привет, Дима! Хочу на личное ведение «Маяк · Новый берег» (5 000 ₽).',
+          'Привет, Дима! Хочу на личное ведение «МАЯК | новый берег» (5 000 ₽).',
           'Мои вводные из Mini App: страна — ' + countryName + ', пол — ' + genderName + ', прогресс — ' + stats.done + '/' + stats.total + '.',
           'Когда можем созвониться на 15 минут познакомиться?'
         ].join('\n');
       }
-      return 'Привет, Дима! Хочу зайти в закрытую группу «Маяк · Новый берег» + чат (1 500 ₽). Страна: ' + countryName + ', пол: ' + genderName + '. Куда перевести?';
+      return 'Привет, Дима! Хочу зайти в закрытую группу «МАЯК | новый берег» + чат (1 500 ₽). Страна: ' + countryName + ', пол: ' + genderName + '. Куда перевести?';
     }
 
     function contactDima(kind) {
