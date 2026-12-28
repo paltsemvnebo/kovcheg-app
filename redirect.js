@@ -27,6 +27,9 @@
   // а автопереход уводит человека со страницы вместе с кнопками и подсказкой.
   var uaStr = navigator.userAgent || "";
   var isMetaInApp = /Instagram|Barcelona|FBAN|FBAV|FB_IAB/i.test(uaStr);
+  // Встроенные браузеры YouTube, TikTok и VK тоже часто не передают tg:// наружу.
+  var isOtherInApp = /YouTube|TikTok|musical_ly|Bytedance|BytedanceWebview|trill|VKAndroidApp|VKClient|com\.vk\./i.test(uaStr);
+  var isInApp = isMetaInApp || isOtherInApp;
   var isAndroid = /Android/i.test(uaStr);
   var tgIntentUrl = "intent://resolve?domain=" + bot + "&start=" + encodeURIComponent(startParam) +
     "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" +
@@ -38,6 +41,9 @@
     if (/Barcelona/i.test(ua)) app = "Threads App";
     else if (/Instagram/i.test(ua)) app = "Instagram App";
     else if (/FBAN|FBAV/i.test(ua)) app = "Meta App";
+    else if (/YouTube/i.test(ua)) app = "YouTube App";
+    else if (/TikTok|musical_ly|Bytedance|trill/i.test(ua)) app = "TikTok App";
+    else if (/VKAndroidApp|VKClient|com\.vk\./i.test(ua)) app = "VK App";
     else if (/Telegram/i.test(ua)) app = "Telegram";
 
     var os = "Other";
@@ -95,10 +101,10 @@
       '<div class="card">' +
         '<div class="badge">🔦 МАЯК | новый берег</div>' +
         '<h1>Открываем план переезда в Telegram</h1>' +
-        '<p>' + (isMetaInApp
+        '<p>' + (isInApp
           ? 'Нажми кнопку ниже. Если Telegram не открылся — открой эту страницу во внешнем браузере: меню «⋯»' + (isAndroid ? ' справа сверху' : ' или значок компаса') + ' → «Открыть во внешнем браузере» / «Открыть в Safari».'
           : 'Если переход не сработал автоматически через секунду — нажми кнопку ниже.') + ' (' + sourceLabel + ')</p>' +
-        '<a class="btn" id="openBtn" href="' + ((isMetaInApp && isAndroid) ? tgIntentUrl : tgWebUrl) + '">🚀 Открыть план в Telegram</a>' +
+        '<a class="btn" id="openBtn" href="' + ((isInApp && isAndroid) ? tgIntentUrl : tgWebUrl) + '">🚀 Открыть план в Telegram</a>' +
         '<a class="sub" id="appBtn" href="' + tgAppUrl + '">Открыть сразу в приложении Telegram</a>' +
         '<div class="fallback">Если Telegram не открывается: скопируй ссылку <b>t.me/' + bot + '?start=' + startParam + '</b> и вставь её в Telegram.</div>' +
         '<div class="note">Индия · Вьетнам · Непал · Бесплатный расчёт за 1 мин</div>' +
@@ -112,7 +118,7 @@
     window.location.replace(tgWebUrl);
   }
 
-  if (!isMetaInApp) {
+  if (!isInApp) {
     var timer = setTimeout(go_, 1200);
     sendClick_().then(function () {
       clearTimeout(timer);
