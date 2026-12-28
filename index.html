@@ -190,6 +190,9 @@
     }
     .group-body { font-size: 12.5px; color: var(--hint); line-height: 1.45; }
     .group-body b { color: var(--text); }
+    .group-box[data-goto-group] { cursor: pointer; }
+    .group-more { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .map-offer { margin-top: 14px; border-color: var(--accent-border); }
     .attach-btn {
       display: inline-block; margin-top: 4px; font-size: 12.5px; font-weight: 700;
       color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
@@ -908,7 +911,7 @@
         '<b>💳 Зарубежная карта с Apple Pay уже окупает вход:</b> люди платят по <b>2 000 ₽</b> мутным ботам просто за карту, а по моим понятным видео (а не старым роликам с YouTube, где вечно не получается) ты делаешь её <b>бесплатно</b> и ещё забираешь <b>приветственный бонус $25</b>.',
         '<b>🛂 Пошаговые визы и перелёты:</b> заполнение визы в каждую страну без сгоревших $40, перелётные eSIM по ~50 ₽/день вместо 500 ₽, дешёвые автобусы и самые бюджетные визараны каждые 90 дней.',
         '<b>🏠 Деньги, жильё и удалёнка:</b> как дешевле всего переводить деньги из РФ и платить в каждой стране, поиск жилья по нормальным ценовым зонам с торгом на месте, готовая <b>8-страничная доверенность</b> на всё в РФ + поиск удалёнки без мёртвых HH и Авито (и настройка <b>ИИ-агента</b> для автосбора и откликов).',
-        '<b>💬 Живые отзывы и личная защита:</b> внутри ещё куча нюансов, о которых до вылета не задумываешься (вроде изъятого на пересадке в Китае пауэрбанка за 3 000 ₽, что вдвое дороже всей группы). Я уже помог переехать ребятам и продолжаю перевозить людей — отзывы и кружочки здесь: <a class="inline-link" href="https://t.me/kovcheg_otzyvy" target="_blank" rel="noopener">@kovcheg_otzyvy</a>.'
+        '<b>💬 Живые отзывы и личная защита:</b> внутри ещё куча нюансов, о которых до вылета не задумываешься (вроде изъятого на пересадке в Китае пауэрбанка за 3 000 ₽, что вдвое дороже всей группы). Я уже помог переехать ребятам и продолжаю перевозить людей — отзывы и кружочки здесь: <a class="inline-link" href="https://t.me/kovcheg_otzyvy" target="_blank" rel="noopener" onclick="event.preventDefault(); openTgLink(this.href);">@kovcheg_otzyvy</a>.'
       ],
       mentor: 'Если не хочется проходить весь путь в одиночку — закрытая группа уже включена внутрь, а я лично провожу тебя по каждому этапу от документов до аренды квартиры за границей <i>(начинаем с бесплатного 15–20 мин созвона, чтобы понять, нужно ли оно тебе)</i>.'
     };
@@ -923,7 +926,7 @@
     const userInfo = {
       id: tgUser.id || params.get('tg_id') || '',
       username: tgUser.username || params.get('username') || '',
-      name: [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || params.get('name') || ''
+      name: ([tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || params.get('name') || '').replace(/^[=+\-@\s]+/, '')
     };
 
     const cloud = (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') && tg.CloudStorage) ? tg.CloudStorage : null;
@@ -1179,9 +1182,10 @@
     }
 
     function renderGroupBox(bl) {
-      return `<div class="group-box">
+      return `<div class="group-box" data-goto-group="teaser" role="button" tabindex="0">
         <div class="group-label">🔐 В закрытой группе</div>
         <div class="group-body">${bl.group}</div>
+        <div class="group-more">Что внутри и как зайти — 1 500 ₽ →</div>
       </div>`;
     }
 
@@ -1343,16 +1347,27 @@
           <button type="button" class="link-btn" id="resetCountryBtn">Сменить страну</button>
         </div>`;
         html += c.stages.map(renderStage).join('');
+      } else {
+        html += `<div class="section-title">🧭 Сравни 3 страны</div>`;
+        html += renderCompare();
       }
 
       html += `<div class="section-title">🎒 Что брать с собой</div>`;
       html += `<div class="plain-card"><div class="task-list">${PACKING.map(renderTask).join('')}</div></div>`;
 
+      html += `<div class="offer-card map-offer">
+        <div class="offer-title">🔐 Закрытая группа + чат участников</div>
+        <div class="offer-text">Пошаговые видео по Bybit и карте с Apple Pay, визам, деньгам и жилью в Индии, Вьетнаме и Непале. Доступ навсегда.</div>
+        <button type="button" class="cta-btn cta-main" data-goto-group="map_end">🔐 Посмотреть, что внутри — 1 500 ₽</button>
+      </div>`;
+
       html += renderChatCard();
 
-      html += `<div class="footer-tools"><span>Прогресс сохраняется в Telegram</span><button type="button" class="reset-btn" id="resetProgressBtn">Сбросить галочки</button></div>`;
+      html += `<div class="footer-tools"><span>${inTelegram ? 'Прогресс сохраняется в Telegram' : 'Прогресс сохраняется в этом браузере'}</span><button type="button" class="reset-btn" id="resetProgressBtn">Сбросить галочки</button></div>`;
       html += `<div class="disclaimer">Личный опыт автора, не юридическая консультация. Актуально на декабрь 2026 — проверяй цены, визы и правила перед вылетом.</div>`;
       container.innerHTML = html;
+
+      bindGotoGroup(container);
 
       // Обработчики карты
       const hideBtn = document.getElementById('hideDoneBtn');
@@ -1528,8 +1543,8 @@
       <div class="offer-card">
         <div class="offer-title">🔐 Закрытая группа + чат участников</div>
         <div class="offer-text">Готовые видео и посты по РФ, Индии, Вьетнаму и Непалу + живой чат участников. Доступ навсегда.</div>
-        <button type="button" class="cta-btn cta-main" onclick="contactDima('group')">🔐 Зайти в группу и чат — 1 500 ₽ (навсегда)</button>
-        <div class="cta-note">Оплата по СБП внутри @kovchegbvk_bot · 0% комиссии</div>
+        <button type="button" class="cta-btn cta-main" onclick="contactDima('group')">${BOT_PAY_GROUP_URL ? '🔐 Зайти в группу и чат — 1 500 ₽ (навсегда)' : '💬 Написать Дмитрию — оплата по СБП без комиссии'}</button>
+        <div class="cta-note">${BOT_PAY_GROUP_URL ? 'Оплата по СБП внутри @kovchegbvk_bot · 0% комиссии' : 'Откроется личный чат с Дмитрием @paltsemvnebo с готовым сообщением · 1 500 ₽, доступ навсегда · после оплаты пришлю ссылку в группу и чат'}</div>
       </div>
 
       <div class="offer-card">
@@ -1541,6 +1556,23 @@
 
       container.innerHTML = html;
       bindChatBtn(container);
+    }
+
+    function goToGroupTab(from) {
+      if (state.tab === 'group') return;
+      state.tab = 'group';
+      persistState();
+      render();
+      window.scrollTo({ top: 0 });
+      syncToSheet('Смотрит блок группы (' + from + ')');
+    }
+
+    function bindGotoGroup(container) {
+      container.querySelectorAll('[data-goto-group]').forEach(el => {
+        const go = () => goToGroupTab(el.dataset.gotoGroup);
+        el.onclick = go;
+        el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+      });
     }
 
     function renderTab() {
@@ -1563,9 +1595,13 @@
 
     /* ===================== ССЫЛКИ ===================== */
 
+    // telegram-web-app.js создаёт window.Telegram.WebApp даже вне Telegram,
+    // поэтому "внутри Telegram" определяем по непустому initData.
+    const inTelegram = !!(tg && typeof tg.initData === 'string' && tg.initData.length > 0);
+
     function openTgLink(url) {
-      if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
-      else window.open(url, '_blank');
+      if (inTelegram && tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, '_blank', 'noopener');
     }
 
     /* ===================== СИНХРОНИЗАЦИЯ С GOOGLE ТАБЛИЦЕЙ ===================== */
@@ -1592,6 +1628,11 @@
 
     async function syncToSheet(actionName) {
       const statusEl = document.getElementById('syncStatus');
+      // Вне Telegram нет tgId: каждый заход писал новую строку «Гость» в «Лиды».
+      if (!inTelegram && !userInfo.id) {
+        if (statusEl) statusEl.textContent = '';
+        return;
+      }
       if (statusEl) statusEl.textContent = 'Сохраняю...';
       const stats = getStats();
       const countryName = state.country === 'none' ? 'Пока не выбрал' : CONTENT.countries[state.country].name;

@@ -3,13 +3,34 @@
   var cfg = window.KOVCHEG_REDIRECT || {};
   var bot = cfg.bot || "kovchegbvk_bot";
   var startCode = cfg.start || "ZGw6MzUwMTE0";
-  var sourceLabel = cfg.sourceLabel || "Ковчег Свободы";
+  var sourceLabel = cfg.sourceLabel || "МАЯК | новый берег";
 
   var params = new URLSearchParams(window.location.search || "");
   var postRef = params.get("p") || params.get("ref") || params.get("utm_content") || "profile";
 
-  var tgWebUrl = "https://t.me/" + bot + "?start=" + encodeURIComponent(startCode);
-  var tgAppUrl = "tg://resolve?domain=" + bot + "&start=" + encodeURIComponent(startCode);
+  // Метка поста (?p=) сейчас пишется только в лист «Переходы» и в бота не попадает.
+  // Если SmartSender сохраняет произвольный хвост start-параметра (проверить!), можно включить:
+  // start = <код deep link> + POST_REF_SEPARATOR + <метка>, например ZGw6MzUwNzcx__p-auto3.
+  // По умолчанию ВЫКЛЮЧЕНО: неизвестный start-код может не запустить нужную воронку.
+  var APPEND_POST_REF_TO_START = false;
+  var POST_REF_SEPARATOR = "__p-";
+  var startParam = startCode;
+  if (APPEND_POST_REF_TO_START && postRef && postRef !== "profile") {
+    var safeRef = String(postRef).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64 - startCode.length - POST_REF_SEPARATOR.length);
+    if (safeRef) startParam = startCode + POST_REF_SEPARATOR + safeRef;
+  }
+
+  var tgWebUrl = "https://t.me/" + bot + "?start=" + encodeURIComponent(startParam);
+  var tgAppUrl = "tg://resolve?domain=" + bot + "&start=" + encodeURIComponent(startParam);
+
+  // Встроенные браузеры Instagram / Threads / Facebook часто не открывают tg:// и t.me,
+  // а автопереход уводит человека со страницы вместе с кнопками и подсказкой.
+  var uaStr = navigator.userAgent || "";
+  var isMetaInApp = /Instagram|Barcelona|FBAN|FBAV|FB_IAB/i.test(uaStr);
+  var isAndroid = /Android/i.test(uaStr);
+  var tgIntentUrl = "intent://resolve?domain=" + bot + "&start=" + encodeURIComponent(startParam) +
+    "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" +
+    encodeURIComponent(tgWebUrl) + ";end";
 
   function detectDevice_() {
     var ua = navigator.userAgent || "";
@@ -33,7 +54,7 @@
     var body = JSON.stringify({
       type: "redirect_click",
       source: sourceLabel,
-      start: startCode,
+      start: startParam,
       postRef: postRef,
       page: window.location.pathname || "",
       referrer: document.referrer || "",
@@ -63,7 +84,8 @@
     ".btn { display: block; width: 100%; padding: 14px 18px; border-radius: 12px; background: #f59e0b; color: #0e1318; font-weight: 700; font-size: 15.5px; text-decoration: none; transition: opacity .15s; }",
     ".btn:active { opacity: 0.85; }",
     ".sub { display: inline-block; margin-top: 14px; font-size: 13px; color: #94a3b8; text-decoration: underline; }",
-    ".note { margin-top: 16px; font-size: 12px; color: #64748b; }"
+    ".note { margin-top: 16px; font-size: 12px; color: #64748b; }",
+    ".fallback { margin-top: 12px; font-size: 12px; color: #94a3b8; line-height: 1.45; }"
   ].join("\n");
   document.head.appendChild(style);
 
@@ -71,11 +93,14 @@
   if (root) {
     root.innerHTML =
       '<div class="card">' +
-        '<div class="badge">⛵ Ковчег Свободы</div>' +
-        '<h1>Открываем калькулятор и план переезда в Telegram</h1>' +
-        '<p>Если переход не сработал автоматически через секунду — нажми кнопку ниже (' + sourceLabel + ').</p>' +
-        '<a class="btn" id="openBtn" href="' + tgWebUrl + '">🚀 Открыть план в Telegram</a>' +
+        '<div class="badge">🔦 МАЯК | новый берег</div>' +
+        '<h1>Открываем план переезда в Telegram</h1>' +
+        '<p>' + (isMetaInApp
+          ? 'Нажми кнопку ниже. Если Telegram не открылся — открой эту страницу во внешнем браузере: меню «⋯»' + (isAndroid ? ' справа сверху' : ' или значок компаса') + ' → «Открыть во внешнем браузере» / «Открыть в Safari».'
+          : 'Если переход не сработал автоматически через секунду — нажми кнопку ниже.') + ' (' + sourceLabel + ')</p>' +
+        '<a class="btn" id="openBtn" href="' + ((isMetaInApp && isAndroid) ? tgIntentUrl : tgWebUrl) + '">🚀 Открыть план в Telegram</a>' +
         '<a class="sub" id="appBtn" href="' + tgAppUrl + '">Открыть сразу в приложении Telegram</a>' +
+        '<div class="fallback">Если Telegram не открывается: скопируй ссылку <b>t.me/' + bot + '?start=' + startParam + '</b> и вставь её в Telegram.</div>' +
         '<div class="note">Индия · Вьетнам · Непал · Бесплатный расчёт за 1 мин</div>' +
       '</div>';
   }
@@ -87,9 +112,19 @@
     window.location.replace(tgWebUrl);
   }
 
-  var timer = setTimeout(go_, 1200);
-  sendClick_().then(function () {
-    clearTimeout(timer);
-    go_();
+  if (!isMetaInApp) {
+    var timer = setTimeout(go_, 1200);
+    sendClick_().then(function () {
+      clearTimeout(timer);
+      go_();
+    });
+  } else {
+    sendClick_();
+  }
+
+  // Клик по кнопке тоже логируем, если автоклик ещё не ушёл (повторно не дублируем).
+  ["openBtn", "appBtn"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function () { sendClick_(); });
   });
 })();
